@@ -312,7 +312,7 @@ I am always excited to connect, collaborate on AI/ML or software development pro
     { key: 'toolkit.md', aliases: ['skills', 'toolkit', 'tech stack', 'languages', 'technologies', 'tools', 'c++', 'python', 'javascript'], keywords: ['html', 'css', 'git', 'opencv', 'three.js'] },
     { key: 'resume.md', aliases: ['resume', 'cv', 'curriculum vitae', 'download resume', 'pdf'], keywords: ['resume pdf', 'experience summary'] },
     { key: 'contact.md', aliases: ['contact', 'email', 'phone', 'reach', 'talk', 'linkedin', 'twitter', 'github'], keywords: ['chetaspatel2008@gmail.com', 'hire', 'get in touch'] },
-    { key: 'README.md', aliases: ['overview', 'introduction', 'home', 'summary'], keywords: ['codex', 'portfolio workspace'] }
+    { key: 'README.md', aliases: ['overview', 'introduction', 'home', 'summary'], keywords: ['my portfolio', 'portfolio workspace'] }
   ];
 
   function render(md) {
