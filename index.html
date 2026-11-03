@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Chetas Patel — CSE AI/ML student at Newton School of Technology ADYPU. Aspiring Software Developer building intelligent, creative, and practical solutions.">
+  <meta property="og:title" content="Chetas Patel — Portfolio Workspace">
+  <meta property="og:description" content="Chetas Patel — CSE (AI/ML) student & software developer. Explore projects in smart agriculture, computer vision, 3D web, and accessible technology.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chetaspatel2008.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Chetas Patel — Portfolio Workspace">
+  <meta name="twitter:description" content="CSE AI/ML student & aspiring software developer building impactful solutions.">
+  <title>Chetas Patel — Portfolio Workspace</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✳</text></svg>">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script src="assets/js/portfolio-ai.js" defer></script>
+  <script src="assets/js/portfolio.js" defer></script>
+</head>
+<body class="booting">
+  <!-- Startup Boot Modal -->
+  <div class="startup" role="status" aria-live="polite">
+    <div class="startup-window">
+      <div class="startup-title">
+        <span class="codex-mark">✳</span> Codex <span class="window-controls">—　□　×</span>
+      </div>
+      <div class="startup-body">
+        <div class="startup-logo">✳</div>
+        <p>Opening portfolio workspace</p>
+        <strong>CHETAS PATEL</strong>
+        <div class="startup-track"><i></i></div>
+        <small>Loading your work…</small>
+        <p class="startup-ai-note">AI chat is designed to work across devices · Explore projects, skills & resume.</p>
+      </div>
+      <div class="startup-foot">Codex　·　Portfolio</div>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="app-shell">
+    <!-- Sidebar Explorer -->
+    <aside class="sidebar" id="explorer">
+      <div class="side-top">
+        <button class="codex-brand" type="button" aria-label="Portfolio overview">
+          <span class="codex-mark">✳</span> Codex
+        </button>
+        <button id="sidebarCollapseToggle" class="icon-button" type="button" aria-label="Collapse sidebar" aria-controls="explorer" aria-expanded="true">◧</button>
+      </div>
+
+      <div class="side-actions">
+        <button id="newChatButton" type="button"><span>＋</span> New chat</button>
+        <button id="searchButton" type="button" aria-haspopup="dialog"><span>⌕</span> Search</button>
+      </div>
+
+      <div class="side-label">YOUR WORK</div>
+      <div class="project-name">Chetas Patel</div>
+
+      <nav class="thread-list" aria-label="Portfolio sections">
+        <button class="tree-file selected" type="button" data-file="README.md"><span aria-hidden="true">◌</span> Portfolio overview</button>
+        <button class="tree-file" type="button" data-file="about.md"><span aria-hidden="true">◌</span> About me</button>
+
+        <div class="tree-folder">PROJECTS</div>
+        <button class="tree-file" type="button" data-file="projects.md"><span aria-hidden="true">◌</span> All projects</button>
+        <button class="tree-file" type="button" data-file="tilth.md"><span aria-hidden="true">◌</span> Tilth (Smart Agri)</button>
+        <button class="tree-file" type="button" data-file="bridge.md"><span aria-hidden="true">◌</span> Bridge (Sign to Speech)</button>
+        <button class="tree-file" type="button" data-file="peroliment.md"><span aria-hidden="true">◌</span> Peroliment (OpenCV)</button>
+        <button class="tree-file" type="button" data-file="coca-cola.md"><span aria-hidden="true">◌</span> Coca-Cola 3D Web</button>
+        <button class="tree-file" type="button" data-file="cupid.md"><span aria-hidden="true">◌</span> CUPID Web App</button>
+        <button class="tree-file" type="button" data-file="password-manager.md"><span aria-hidden="true">◌</span> Password Manager</button>
+
+        <div class="tree-folder">MORE</div>
+        <button class="tree-file" type="button" data-file="education.md"><span aria-hidden="true">◌</span> Education</button>
+        <button class="tree-file" type="button" data-file="toolkit.md"><span aria-hidden="true">◌</span> Toolkit</button>
+        <button class="tree-file" type="button" data-file="resume.md"><span aria-hidden="true">◌</span> Resume</button>
+        <button class="tree-file" type="button" data-file="contact.md"><span aria-hidden="true">◌</span> Contact</button>
+      </nav>
+
+      <div class="side-account">
+        <span class="avatar" aria-hidden="true">CP</span>
+        <span>Chetas Patel<small>Portfolio workspace</small></span>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-app">
+      <header class="chat-header">
+        <button id="explorerToggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-controls="explorer" aria-expanded="true">◧</button>
+        <div class="thread-title">Chetas Patel</div>
+        <div class="header-actions">
+          <button id="shareButton" type="button" aria-label="Share portfolio">↗</button>
+          <div class="more-wrap">
+            <button id="moreButton" type="button" aria-label="More options" aria-haspopup="menu" aria-expanded="false">···</button>
+            <div id="moreMenu" class="header-menu" role="menu" aria-label="More options" hidden>
+              <button type="button" role="menuitem" data-menu-action="copy-link">Copy portfolio link</button>
+              <a role="menuitem" href="assets/files/Chetas_Patel_Resume.pdf" download="Chetas_Patel_Resume.pdf">Download resume (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="chat-scroll">
+        <div class="conversation" id="conversation">
+          <div class="welcome">
+            <div class="welcome-mark">✳</div>
+            <div class="welcome-title" role="heading" aria-level="1" aria-label="What would you like to explore?">
+              <span id="welcomeTitleText" aria-hidden="true"></span>
+              <span id="welcomeTitleCursor" class="typing-cursor" aria-hidden="true"></span>
+            </div>
+            <p class="welcome-sub">I’m Chetas’s portfolio. Pick a topic or browse the workspace.</p>
+            <div class="suggestions">
+              <button type="button" data-file="tilth.md">✦　Tilth Platform</button>
+              <button type="button" data-file="bridge.md">◉　Bridge (Sign to Speech)</button>
+              <button type="button" data-file="coca-cola.md">⌘　Coca-Cola 3D Web</button>
+              <button type="button" data-file="peroliment.md">⚛　Peroliment (OpenCV)</button>
+              <button type="button" class="resume-suggestion" data-file="resume.md">↓　Download resume (PDF)</button>
+            </div>
+          </div>
+
+          <div class="response" id="response" hidden></div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="chatInput" rows="1" maxlength="1200" placeholder="Ask about Chetas’s work…" aria-label="Ask about Chetas's work"></textarea>
+          <div class="composer-tools">
+            <div class="composer-hint">
+              <span aria-hidden="true">＋</span> <span id="aiStatus" aria-live="polite">Portfolio AI ready</span>
+            </div>
+            <button id="sendButton" class="send-button" type="button" aria-label="Send message" disabled>↑</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="statusbar">
+        <span>✳ Codex</span>
+        <span>Chetas Patel · Portfolio</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Search Dialog -->
+  <dialog id="searchDialog" class="utility-dialog" aria-labelledby="searchTitle">
+    <div class="utility-dialog-header">
+      <div>
+        <h2 id="searchTitle">Search portfolio</h2>
+        <p>Find a section, project, skill, or topic.</p>
+      </div>
+      <button type="button" class="dialog-close" id="closeSearchButton" aria-label="Close search">×</button>
+    </div>
+    <label for="searchInput">Search portfolio</label>
+    <input id="searchInput" type="search" autocomplete="off" placeholder="Try “Tilth”, “OpenCV”, “Three.js”, or “Python”">
+    <div id="searchResults" class="search-results" aria-live="polite"></div>
+  </dialog>
+
+  <!-- Share Dialog -->
+  <dialog id="shareDialog" class="utility-dialog share-dialog" aria-labelledby="shareTitle">
+    <div class="utility-dialog-header">
+      <div>
+        <h2 id="shareTitle">Share this portfolio</h2>
+        <p>Copy the link to share Chetas’s portfolio.</p>
+      </div>
+      <button type="button" class="dialog-close" id="closeShareButton" aria-label="Close share dialog">×</button>
+    </div>
+    <label for="shareLinkInput">Portfolio link</label>
+    <div class="share-link-row">
+      <input id="shareLinkInput" type="url" readonly>
+      <button id="copyShareLinkButton" type="button">Copy link</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+

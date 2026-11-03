@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3492 >>
+stream
+BT /F2 18 Tf 45 752 Td (CHETAS PATEL) Tj ET
+BT /F1 11 Tf 45 729 Td (Computer Science & Engineering Student | Aspiring Software Developer) Tj ET
+BT /F1 9 Tf 45 713 Td (Pune, Maharashtra, India | +91 7610469950 | chetaspatel2008@gmail.com) Tj ET
+BT /F1 9 Tf 45 699 Td (GitHub: github.com/chetaspatel2008 | LinkedIn: linkedin.com/in/chetas-patel-076449422) Tj ET
+BT /F1 9 Tf 45 685 Td (--------------------------------------------------------------------------------------------------------) Tj ET
+BT /F2 12 Tf 45 671 Td (PROFESSIONAL SUMMARY) Tj ET
+BT /F1 10 Tf 45 654 Td (First-year Computer Science and Engineering student specializing in AI & ML at Newton School) Tj ET
+BT /F1 10 Tf 45 639 Td (of Technology \(ADYPU, Pune\). Passionate about software development, problem-solving, and) Tj ET
+BT /F1 10 Tf 45 624 Td (exploring emerging technologies. Enjoys turning ideas into practical projects, experimenting with) Tj ET
+BT /F1 10 Tf 45 609 Td (different technologies, and continuously expanding technical knowledge.) Tj ET
+BT /F2 12 Tf 45 582 Td (EDUCATION) Tj ET
+BT /F2 10 Tf 45 565 Td (Newton School of Technology \(ADYPU, Pune\)) Tj ET
+BT /F1 9 Tf 45 550 Td (B.Tech - Computer Science and Engineering \(AI & ML\) | First Year \(2026 - Present\)) Tj ET
+BT /F2 12 Tf 45 524 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 10 Tf 45 507 Td (Programming Languages: C++, Python, JavaScript \(ES6+\)) Tj ET
+BT /F1 10 Tf 45 492 Td (Web Technologies: HTML5, CSS3, Three.js, Responsive UI Design) Tj ET
+BT /F1 10 Tf 45 477 Td (Tools & Platforms: Git, GitHub, VS Code, OpenCV, Vercel) Tj ET
+BT /F1 10 Tf 45 462 Td (Core Interests: Software Development, Artificial Intelligence, Machine Learning, Computer Vision) Tj ET
+BT /F2 12 Tf 45 435 Td (PROJECTS) Tj ET
+BT /F2 10 Tf 45 418 Td (1. Tilth - Smart Agriculture Platform) Tj ET
+BT /F1 9 Tf 45 403 Td (   - Contributed to an accessible crop cultivation and agriculture knowledge platform.) Tj ET
+BT /F1 9 Tf 45 389 Td (   - Researched crop information, sowing/harvesting seasons, and agricultural tutorials.) Tj ET
+BT /F1 9 Tf 45 375 Td (   - Planned architecture for automated soil health assessment and crop disease detection.) Tj ET
+BT /F2 10 Tf 45 361 Td (2. Bridge - Sign Language to Speech Converter \(Live: bridge-eosin-eta.vercel.app\)) Tj ET
+BT /F1 9 Tf 45 346 Td (   - Assistive solution bridging communication gaps between sign language users and others.) Tj ET
+BT /F1 9 Tf 45 332 Td (   - Captures sign language gestures and converts them into audible speech.) Tj ET
+BT /F2 10 Tf 45 318 Td (3. Peroliment - Interactive Periodic Table with OpenCV \(Live: peroliment.vercel.app\)) Tj ET
+BT /F1 9 Tf 45 303 Td (   - Chemistry education web project combining periodic table visualization with OpenCV.) Tj ET
+BT /F2 10 Tf 45 289 Td (4. Coca-Cola - Interactive 3D Website) Tj ET
+BT /F1 9 Tf 45 274 Td (   - Immersive 3D web experience built with Three.js, WebGL, animations and scroll interactions.) Tj ET
+BT /F2 10 Tf 45 260 Td (5. CUPID - Interactive Web App \(Live: cupid-app.vercel.app\)) Tj ET
+BT /F1 9 Tf 45 245 Td (   - Frontend engineering project focused on delightful interactive user experiences.) Tj ET
+BT /F2 10 Tf 45 231 Td (6. Password Manager) Tj ET
+BT /F1 9 Tf 45 216 Td (   - Security utility exploring encrypted credential storage and software architecture.) Tj ET
+BT /F2 12 Tf 45 190 Td (PERSONAL STRENGTHS) Tj ET
+BT /F1 9 Tf 45 173 Td (Curiosity, continuous learning, analytical thinking, creative experimentation, adaptability.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003795 00000 n 
+0000003865 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3940
+%%EOF
