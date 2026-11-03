@@ -728,12 +728,18 @@ I am always excited to connect, collaborate on AI/ML or software development pro
   });
 
   // App initialization
-  window.addEventListener('DOMContentLoaded', () => {
+  function initApp() {
     setTimeout(() => {
       document.body.classList.remove('booting');
       document.body.classList.add('ready');
       runTypewriter();
-    }, 750);
-  });
+    }, 400);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
 })();
 
