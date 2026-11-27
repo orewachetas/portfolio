@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171717">
-  <meta name="description" content="Chetas Patel — CSE AI/ML student at Newton School of Technology ADYPU. Aspiring Software Developer building intelligent, creative, and practical solutions.">
+  <meta name="description" content="Chetas Patel — First-year B.Tech CSE (AI & ML) student at Newton School of Technology ADYPU. Open-source contributor & software developer.">
   <meta property="og:title" content="Chetas Patel — Portfolio Workspace">
-  <meta property="og:description" content="Chetas Patel — CSE (AI/ML) student & software developer. Explore projects in smart agriculture, computer vision, 3D web, and accessible technology.">
+  <meta property="og:description" content="Chetas Patel — CSE (AI/ML) undergraduate & software developer. Explore verified S&AI open-source contributions, projects in smart agriculture, accessible tech, and language tokenization.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chetaspatel2008.github.io/portfolio/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Chetas Patel — Portfolio Workspace">
-  <meta name="twitter:description" content="CSE AI/ML student & aspiring software developer building impactful solutions.">
+  <meta name="twitter:description" content="CSE AI/ML student & software developer building practical solutions.">
   <title>Chetas Patel — Portfolio Workspace</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✳</text></svg>">
   <link rel="stylesheet" href="assets/css/portfolio.css">
@@ -65,11 +65,13 @@
       <nav class="thread-list" aria-label="Portfolio sections">
         <button class="tree-file selected" type="button" data-file="README.md"><span aria-hidden="true">◌</span> Portfolio overview</button>
         <button class="tree-file" type="button" data-file="about.md"><span aria-hidden="true">◌</span> About me</button>
+        <button class="tree-file highlight-file" type="button" data-file="contributions.md"><span aria-hidden="true">★</span> S&AI Contributions (3 Marks)</button>
 
         <div class="tree-folder">PROJECTS</div>
         <button class="tree-file" type="button" data-file="projects.md"><span aria-hidden="true">◌</span> All projects</button>
         <button class="tree-file" type="button" data-file="tilth.md"><span aria-hidden="true">◌</span> Tilth (Smart Agri)</button>
         <button class="tree-file" type="button" data-file="bridge.md"><span aria-hidden="true">◌</span> Bridge (Sign to Speech)</button>
+        <button class="tree-file" type="button" data-file="pqq.md"><span aria-hidden="true">◌</span> PQQ & Tokenizer (Compiler)</button>
         <button class="tree-file" type="button" data-file="peroliment.md"><span aria-hidden="true">◌</span> Peroliment (OpenCV)</button>
         <button class="tree-file" type="button" data-file="coca-cola.md"><span aria-hidden="true">◌</span> Coca-Cola 3D Web</button>
         <button class="tree-file" type="button" data-file="cupid.md"><span aria-hidden="true">◌</span> CUPID Web App</button>
@@ -77,14 +79,15 @@
 
         <div class="tree-folder">MORE</div>
         <button class="tree-file" type="button" data-file="education.md"><span aria-hidden="true">◌</span> Education</button>
-        <button class="tree-file" type="button" data-file="toolkit.md"><span aria-hidden="true">◌</span> Toolkit</button>
+        <button class="tree-file" type="button" data-file="toolkit.md"><span aria-hidden="true">◌</span> Toolkit & Skills</button>
+        <button class="tree-file" type="button" data-file="achievements.md"><span aria-hidden="true">◌</span> Achievements</button>
         <button class="tree-file" type="button" data-file="resume.md"><span aria-hidden="true">◌</span> Resume</button>
         <button class="tree-file" type="button" data-file="contact.md"><span aria-hidden="true">◌</span> Contact</button>
       </nav>
 
       <div class="side-account">
         <span class="avatar" aria-hidden="true">CP</span>
-        <span>Chetas Patel<small>Portfolio workspace</small></span>
+        <span>Chetas Patel<small>B.Tech CSE (AI & ML)</small></span>
       </div>
     </aside>
 
@@ -92,7 +95,7 @@
     <main class="chat-app">
       <header class="chat-header">
         <button id="explorerToggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-controls="explorer" aria-expanded="true">◧</button>
-        <div class="thread-title">Chetas Patel</div>
+        <div class="thread-title">Chetas Patel <span>· Developer Portfolio</span></div>
         <div class="header-actions">
           <button id="shareButton" type="button" aria-label="Share portfolio">↗</button>
           <div class="more-wrap">
@@ -113,12 +116,12 @@
               <span id="welcomeTitleText" aria-hidden="true"></span>
               <span id="welcomeTitleCursor" class="typing-cursor" aria-hidden="true"></span>
             </div>
-            <p class="welcome-sub">I’m Chetas’s portfolio. Pick a topic or browse the workspace.</p>
+            <p class="welcome-sub">I’m Chetas’s portfolio assistant. Pick a topic or browse the workspace.</p>
             <div class="suggestions">
-              <button type="button" data-file="tilth.md">✦　Tilth Platform</button>
+              <button type="button" data-file="contributions.md">★　S&AI Contributions (3 Marks)</button>
+              <button type="button" data-file="tilth.md">✦　Tilth Platform (AgriTech)</button>
               <button type="button" data-file="bridge.md">◉　Bridge (Sign to Speech)</button>
-              <button type="button" data-file="coca-cola.md">⌘　Coca-Cola 3D Web</button>
-              <button type="button" data-file="peroliment.md">⚛　Peroliment (OpenCV)</button>
+              <button type="button" data-file="toolkit.md">⌨　Toolkit & Skills</button>
               <button type="button" class="resume-suggestion" data-file="resume.md">↓　Download resume (PDF)</button>
             </div>
           </div>
@@ -129,7 +132,7 @@
 
       <div class="composer-wrap">
         <div class="composer">
-          <textarea id="chatInput" rows="1" maxlength="1200" placeholder="Ask about Chetas’s work…" aria-label="Ask about Chetas's work"></textarea>
+          <textarea id="chatInput" rows="1" maxlength="1200" placeholder="Ask about Chetas’s work, S&AI PRs, skills..." aria-label="Ask about Chetas's work"></textarea>
           <div class="composer-tools">
             <div class="composer-hint">
               <span aria-hidden="true">＋</span> <span id="aiStatus" aria-live="polite">Portfolio AI ready</span>
@@ -141,7 +144,7 @@
 
       <footer class="statusbar">
         <span>✳ My Portfolio</span>
-        <span>Chetas Patel · Portfolio</span>
+        <span>Chetas Patel · B.Tech CSE (AI & ML) · Newton School of Technology</span>
       </footer>
     </main>
   </div>
@@ -151,12 +154,12 @@
     <div class="utility-dialog-header">
       <div>
         <h2 id="searchTitle">Search portfolio</h2>
-        <p>Find a section, project, skill, or topic.</p>
+        <p>Find a section, S&AI PR, project, skill, or topic.</p>
       </div>
       <button type="button" class="dialog-close" id="closeSearchButton" aria-label="Close search">×</button>
     </div>
-    <label for="searchInput">Search portfolio</label>
-    <input id="searchInput" type="search" autocomplete="off" placeholder="Try “Tilth”, “OpenCV”, “Three.js”, or “Python”">
+    <label for="searchInput" class="sr-only">Search portfolio</label>
+    <input id="searchInput" type="search" autocomplete="off" placeholder="Try “Combination Sum”, “Task #50”, “Tilth”, “C++”, or “Python”">
     <div id="searchResults" class="search-results" aria-live="polite"></div>
   </dialog>
 
@@ -169,7 +172,7 @@
       </div>
       <button type="button" class="dialog-close" id="closeShareButton" aria-label="Close share dialog">×</button>
     </div>
-    <label for="shareLinkInput">Portfolio link</label>
+    <label for="shareLinkInput" class="sr-only">Portfolio link</label>
     <div class="share-link-row">
       <input id="shareLinkInput" type="url" readonly>
       <button id="copyShareLinkButton" type="button">Copy link</button>
@@ -180,4 +183,3 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
-

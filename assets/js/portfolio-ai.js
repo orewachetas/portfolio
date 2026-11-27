@@ -14,14 +14,6 @@
       .trim();
   }
 
-  function buildPortfolioContext(files, selectedFiles) {
-    const selected = Array.isArray(selectedFiles) ? new Set(selectedFiles) : null;
-    return Object.entries(files)
-      .filter(([name]) => !selected || selected.has(name))
-      .map(([name, content]) => `### ${name}\n${plainText(content)}`)
-      .join('\n\n');
-  }
-
   function createTextStreamer(onText) {
     return {
       push(text) {
@@ -34,7 +26,7 @@
     };
   }
 
-  async function streamStaticText(text, onChunk, wait = () => new Promise(resolve => setTimeout(resolve, 25))) {
+  async function streamStaticText(text, onChunk, wait = () => new Promise(resolve => setTimeout(resolve, 20))) {
     const words = String(text || '').match(/\S+\s*/g) || [];
     for (let index = 0; index < words.length; index += 4) {
       const chunk = words.slice(index, index + 4).join('');
@@ -43,11 +35,7 @@
     }
   }
 
-  function containsKorean(text) {
-    return /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]/u.test(String(text || ''));
-  }
-
-  function renderAnswer(markdown, fileKeys = [], approvedLinks = []) {
+  function renderAnswer(markdown, fileKeys = []) {
     if (!markdown) return '';
     let html = markdown
       .replace(/^### (.*)$/gm, '<h3>$1</h3>')
@@ -79,18 +67,6 @@
     return html;
   }
 
-  function isDailyQuotaError(error) {
-    return error?.code === 'UPSTREAM_DAILY_QUOTA_EXHAUSTED';
-  }
-
-  function isUpstreamRateLimitError(error) {
-    return isDailyQuotaError(error) || error?.code === 'UPSTREAM_RATE_LIMITED';
-  }
-
-  function isIncompleteModelOutputError(error) {
-    return ['MODEL_OUTPUT_TRUNCATED', 'MODEL_OUTPUT_TOO_LONG', 'EMPTY_MODEL_RESPONSE', 'MODEL_OUTPUT_REJECTED'].includes(error?.code);
-  }
-
   /**
    * Smart client-side agent logic that dynamically answers questions about Chetas
    */
@@ -100,181 +76,157 @@
     // 1. Resume / CV
     if (/\b(resume|cv|biodata|curriculum vitae)\b/i.test(q)) {
       return {
-        text: `Here is Chetas Patel's current resume. You can download the PDF directly below:`,
+        text: `Here is Chetas Patel's official verified resume. You can download the PDF directly below:`,
         isResume: true,
         files: ['resume.md']
       };
     }
 
-    // 2. Contact details
-    if (/\b(contact|email|phone|reach|talk|call|hire|linkedin|github|twitter|x\.com)\b/i.test(q)) {
+    // 2. Technical Skills / Toolkit / Languages (Matches exact screenshot query)
+    if (/\b(toolkit|skill|skills|stack|technologies|know|languages|tools|tech|c\+\+|python)\b/i.test(q)) {
+      return {
+        text: `# Toolkit & Skills\n\n` +
+              `<div class="meta">PROGRAMMING LANGUAGES · WEB TECHNOLOGIES · TOOLS & DOMAINS</div>\n\n` +
+              `## Programming Languages\n` +
+              `- **Python:** Applied in machine learning experimentation, computer vision algorithms with OpenCV, and custom language tokenizer parsing logic.\n` +
+              `- **C++:** Data structures, algorithms, memory-conscious development, mutation testing harnesses, and contract boundary assertions.\n\n` +
+              `## Frontend Development\n` +
+              `- **HTML5:** Semantic markup, accessible component structures, and modal dialogs.\n` +
+              `- **CSS3:** Responsive layout systems (CSS Grid & Flexbox), custom properties, and zero-dependency dark themes.\n\n` +
+              `## Libraries, Tools & Platforms\n` +
+              `- **OpenCV:** Real-time computer vision, image processing, edge detection, and visual feature extraction.\n` +
+              `- **Git & GitHub:** Version control, collaborative workflows, PR reviews, and open-source contributions.\n` +
+              `- **VS Code:** Primary development environment, compilation diagnostics, and virtual environment debugging.\n` +
+              `- **Vercel:** Cloud deployment, serverless hosting, and preview environments.\n\n` +
+              `## Technical Areas\n` +
+              `- **Artificial Intelligence & Machine Learning:** Neural networks, pattern recognition, and predictive systems.\n` +
+              `- **Software Development & Architecture:** Modular codebases, invariants, and clean systems design.\n` +
+              `- **Programming Language Development:** Tokenization algorithms, lexical grammar analysis, and AST construction.\n` +
+              `- **Open-Source Development:** Active contributor to [S-AI-Projects/algo](contributions.md).\n\n` +
+              `Check out his [S&AI Contributions](contributions.md) to inspect pull requests supporting these skills!`,
+        files: ['toolkit.md', 'contributions.md']
+      };
+    }
+
+    // 3. S&AI Open-Source Contributions
+    if (/\b(sai|s&ai|contributions|contribution|pr|prs|pull request|pull requests|algo|task|tasks|combination sum|weighted word|bitap|odd even)\b/i.test(q)) {
+      return {
+        text: `### S&AI Open-Source Contributions (3.0 Marks)\n\n` +
+              `Chetas has submitted **10 verified pull requests** to the **S-AI-Projects/algo** repository under the S&AI Projects curriculum:\n\n` +
+              `- **Task #50 (PR #83):** Mutation testing and executable verification for Combination Sum in C++.\n` +
+              `- **Task #49 (PR #80):** Copy semantics and \`const string&\` memory optimization for Weighted Word Mapping.\n` +
+              `- **Task #48 (PR #66):** Contract boundaries and block reduction for RemovevomeR.\n` +
+              `- **Task #47 (PR #59):** SQL CASE derivation and three-valued logic boundary tests with DDL fixtures.\n` +
+              `- **Task #46 (PR #58):** Node.js path normalization and SHA-256 byte stream crypto digests.\n` +
+              `- **Task #45 (PR #57):** Bitap string matching algorithm with locale fixture and unsigned char indexing.\n` +
+              `- **Task #44 (PR #55):** Odd-Even Sort loop invariant proof and 7 bounded test variations.\n` +
+              `- **Task #43 (PR #54):** Queue reversal comparative analysis (iterative auxiliary stack vs recursive call frame).\n` +
+              `- **Task #42 (PR #53):** Cocktail Shaker Sort boundary conditions and non-null assertions.\n` +
+              `- **Task #41 (PR #51):** Modular exponentiation automated Python verification harness.\n\n` +
+              `All pull requests are actively open and verifiable on GitHub. Explore the full [S&AI Contributions](contributions.md) section!`,
+        files: ['contributions.md']
+      };
+    }
+
+    // 4. Tilth Project
+    if (/\b(tilth|agri|agriculture|crop|soil|farming)\b/i.test(q)) {
+      return {
+        text: `### Tilth — Smart Agriculture Platform\n\n` +
+              `**Tilth** is an agricultural knowledge and soil health platform:\n\n` +
+              `- **Objective:** Democratize localized crop cultivation advice, soil nutrient analysis, and disease diagnosis for farmers.\n` +
+              `- **Tech Stack:** HTML5, CSS3, Python, OpenCV, Vercel.\n` +
+              `- **Role:** Strategist & Researcher in **Team Echo** (NST Vanguards).\n` +
+              `- **Live Link:** [tilthsoil.vercel.app](https://tilthsoil.vercel.app)\n` +
+              `- **Repository:** [github.com/orewachetas/tilth-](https://github.com/orewachetas/tilth-)\n\n` +
+              `Read the complete architecture breakdown in [Tilth](tilth.md)!`,
+        files: ['tilth.md']
+      };
+    }
+
+    // 5. Bridge Project
+    if (/\b(bridge|sign|speech|deaf|accessibility|isl|construct)\b/i.test(q)) {
+      return {
+        text: `### Bridge — Sign Language to Speech Converter\n\n` +
+              `**Bridge** was developed during the **Construct 2.0 Hackathon**:\n\n` +
+              `- **Objective:** Convert Indian Sign Language gestures into audible speech in real time.\n` +
+              `- **Tech Stack:** React, Vite, Web Speech API, Firebase, Vercel.\n` +
+              `- **Live Link:** [bridge-eosin-eta.vercel.app](https://bridge-eosin-eta.vercel.app/)\n` +
+              `- **Repository:** [github.com/orewachetas/signal-ISL](https://github.com/orewachetas/signal-ISL)\n\n` +
+              `Read the complete architecture breakdown in [Bridge](bridge.md)!`,
+        files: ['bridge.md']
+      };
+    }
+
+    // 6. PQQ & Tokenizer
+    if (/\b(pqq|tokenizer|compiler|parser|lexer|language|ast)\b/i.test(q)) {
+      return {
+        text: `### PQQ & Tokenizer — Language Internals\n\n` +
+              `**PQQ** is Chetas's exploratory programming language and tokenizer project:\n\n` +
+              `- **Objective:** Dissect compiler and interpreter mechanics from first principles.\n` +
+              `- **Implementation:** Tokenization state machines, regex grammar parsing, and AST construction in Python.\n` +
+              `- **Live Playground:** [tokenizer-eosin-eight.vercel.app](https://tokenizer-eosin-eight.vercel.app/)\n` +
+              `- **Repository:** [github.com/orewachetas/Tokenizer](https://github.com/orewachetas/Tokenizer)\n\n` +
+              `Explore the full project spec in [PQQ & Tokenizer](pqq.md)!`,
+        files: ['pqq.md']
+      };
+    }
+
+    // 7. Education
+    if (/\b(education|college|university|newton|adypu|btech|degree|study|studying)\b/i.test(q)) {
+      return {
+        text: `### Education & Academics\n\n` +
+              `- **Degree:** Bachelor of Technology (B.Tech) in Computer Science and Engineering\n` +
+              `- **Specialization:** Artificial Intelligence and Machine Learning (AI & ML)\n` +
+              `- **Institution:** Newton School of Technology (Ajeenkya DY Patil University, Pune)\n` +
+              `- **Academic Status:** First Year Undergraduate (2026–Present, Expected Graduation: 2030)\n` +
+              `- **Key Areas:** Data Structures & Algorithms in C++, Python ML workflows, OpenCV, and discrete mathematics.\n\n` +
+              `See the full academic overview in [Education](education.md)!`,
+        files: ['education.md']
+      };
+    }
+
+    // 8. Achievements
+    if (/\b(achievements|achievement|hackathon|hackathons|hacktoberfest|vanguard|vanguards)\b/i.test(q)) {
+      return {
+        text: `### Verified Achievements & Participation\n\n` +
+              `1. **Hacktoberfest (October 2026):** Open-source collaborative development participation with an engineering team, peer code reviews, and Git branching workflows.\n` +
+              `2. **Construct 2.0 Hackathon (2026):** Developed the Bridge sign-to-speech assistive technology application.\n` +
+              `3. **NST Vanguards (2026):** Strategist & Researcher for Team Echo on the Tilth smart agriculture platform.\n\n` +
+              `Read more in [Achievements](achievements.md)!`,
+        files: ['achievements.md']
+      };
+    }
+
+    // 9. Contact details
+    if (/\b(contact|email|phone|reach|talk|call|hire|linkedin|github)\b/i.test(q)) {
       return {
         text: `You can reach Chetas Patel directly through the following channels:\n\n` +
               `- **Email:** [chetaspatel2008@gmail.com](mailto:chetaspatel2008@gmail.com)\n` +
               `- **Phone:** [+91 7610469950](tel:+917610469950)\n` +
+              `- **GitHub (Primary):** [github.com/orewachetas](https://github.com/orewachetas)\n` +
+              `- **GitHub (User Profile):** [github.com/chetaspatel2008](https://github.com/chetaspatel2008)\n` +
               `- **LinkedIn:** [linkedin.com/in/chetas-patel-076449422](https://www.linkedin.com/in/chetas-patel-076449422/)\n` +
-              `- **GitHub:** [github.com/chetaspatel2008](https://github.com/chetaspatel2008)\n` +
-              `- **Twitter / X:** [x.com/orewachetas](https://x.com/orewachetas)\n` +
               `- **Location:** Pune, Maharashtra, India\n\n` +
               `You can explore the full [Contact](contact.md) page for more info!`,
         files: ['contact.md']
       };
     }
 
-    // 3. Tilth
-    if (/\b(tilth|agri|agriculture|farmer|soil|crop|harvest)\b/i.test(q)) {
-      return {
-        text: `**Tilth — Smart Agriculture Platform** is one of Chetas's core projects aimed at democratizing farming knowledge.\n\n` +
-              `### Key Highlights:\n` +
-              `- Built to make critical crop cultivation intelligence and farming tutorials readily accessible to farmers.\n` +
-              `- Researched detailed crop lifecycles, seasonal sowing and harvesting cycles, and regional best practices.\n` +
-              `- Conducted technical research and system planning for automated soil health assessment and crop disease detection.\n\n` +
-              `Read the complete breakdown in [Tilth (Smart Agri)](tilth.md) or explore [All Projects](projects.md).`,
-        files: ['tilth.md']
-      };
-    }
-
-    // 4. Bridge (Sign Language)
-    if (/\b(bridge|sign language|sign|speech|deaf|mute|accessibility|hearing)\b/i.test(q)) {
-      return {
-        text: `**Bridge — Sign Language to Speech Converter** is an assistive tech application developed by Chetas to dissolve communication barriers.\n\n` +
-              `### Key Features:\n` +
-              `- Conceptualized to bridge the gap between sign language users and non-signers.\n` +
-              `- Focuses on capturing sign language gestures and converting them into synthesized, intelligible speech in real-time.\n` +
-              `- Live deployment: [bridge-eosin-eta.vercel.app](https://bridge-eosin-eta.vercel.app/)\n\n` +
-              `Learn more in [Bridge Project](bridge.md) or test the live web app!`,
-        files: ['bridge.md']
-      };
-    }
-
-    // 5. Peroliment
-    if (/\b(peroliment|periodic|element|chemistry|opencv|computer vision)\b/i.test(q)) {
-      return {
-        text: `**Peroliment** is an innovative interactive Periodic Table project combining web development with Computer Vision principles using **OpenCV**.\n\n` +
-              `### Project Highlights:\n` +
-              `- Designed to make exploring chemical elements visually engaging and interactive.\n` +
-              `- Explores computer vision and OpenCV integration for visual element interactions.\n` +
-              `- Live deployment: [peroliment.vercel.app](https://peroliment.vercel.app)\n\n` +
-              `Check out the full overview in [Peroliment](peroliment.md).`,
-        files: ['peroliment.md']
-      };
-    }
-
-    // 6. Coca-Cola 3D Web
-    if (/\b(coca|cola|three\.js|threejs|3d|webgl|animation|can)\b/i.test(q)) {
-      return {
-        text: `**Coca-Cola — Interactive 3D Website** is an exploratory graphics project built using **Three.js** and WebGL.\n\n` +
-              `### Engineering Highlights:\n` +
-              `- Rendered detailed 3D models with customized shaders, environment lighting, and metallic reflections.\n` +
-              `- Developed scroll-driven camera choreography and interactive spatial navigation.\n` +
-              `- Focused on 60 FPS rendering performance and immersive web interactions.\n\n` +
-              `Read the full story in [Coca-Cola 3D Web](coca-cola.md).`,
-        files: ['coca-cola.md']
-      };
-    }
-
-    // 7. CUPID
-    if (/\b(cupid|cupid-app|ui|frontend)\b/i.test(q)) {
-      return {
-        text: `**CUPID** is a web-based frontend development project engineered by Chetas that focuses on interactive user experiences and clean interface design.\n\n` +
-              `### Overview:\n` +
-              `- Built with a modern responsive frontend architecture.\n` +
-              `- Emphasizes fluid micro-interactions and smooth user workflows.\n` +
-              `- Live web app: [cupid-app.vercel.app](https://cupid-app.vercel.app)\n\n` +
-              `Explore more details in [CUPID Web App](cupid.md).`,
-        files: ['cupid.md']
-      };
-    }
-
-    // 8. Password Manager
-    if (/\b(password|manager|security|credential|encrypt|auth)\b/i.test(q)) {
-      return {
-        text: `**Password Manager** is a security-oriented software utility developed to organize and protect user credentials.\n\n` +
-              `### Overview:\n` +
-              `- Explores safe password storage, authentication paradigms, and clean architectural design.\n` +
-              `- Built to provide users with a structured, reliable credential vault.\n\n` +
-              `Read more in [Password Manager](password-manager.md).`,
-        files: ['password-manager.md']
-      };
-    }
-
-    // 9. Skills / Toolkit / Languages
-    if (/\b(skills?|tech stack|toolkit|technology|technologies|languages?|c\+\+|python|javascript|html|css|opencv|git)\b/i.test(q)) {
-      return {
-        text: `Here is a summary of Chetas Patel’s technical skills and toolset:\n\n` +
-              `- **Programming Languages:** C++, Python, JavaScript (ES6+)\n` +
-              `- **Web Technologies:** HTML5, CSS3, Three.js, Responsive UI\n` +
-              `- **Libraries & Tools:** OpenCV, Git, GitHub, VS Code, Vercel\n` +
-              `- **Core Domains:** Artificial Intelligence & Machine Learning, Computer Vision, Software Engineering, Problem Solving\n\n` +
-              `Browse the detailed breakdown on the [Toolkit](toolkit.md) page.`,
-        files: ['toolkit.md']
-      };
-    }
-
-    // 10. Education / College / Newton School
-    if (/\b(education|college|university|school|degree|btech|b\.tech|study|adypu|newton)\b/i.test(q)) {
-      return {
-        text: `Chetas Patel is currently pursuing his **B.Tech in Computer Science and Engineering specializing in Artificial Intelligence and Machine Learning** at **Newton School of Technology (ADYPU, Pune)** (First Year | 2026 – Present).\n\n` +
-              `His studies focus on hands-on software development, core data structures & algorithms in C++, applied machine learning, computer vision, and building end-to-end applications.\n\n` +
-              `Check out the complete academic overview in [Education](education.md).`,
-        files: ['education.md']
-      };
-    }
-
-    // 11. Projects in general
-    if (/\b(projects?|work|portfolio|built|apps?|creations?)\b/i.test(q)) {
-      return {
-        text: `Chetas has built and contributed to several standout projects:\n\n` +
-              `1. [Tilth](tilth.md) — Smart Agriculture Platform for crop advisory & disease detection.\n` +
-              `2. [Bridge](bridge.md) — Sign language to speech converter for seamless accessibility ([Live Demo](https://bridge-eosin-eta.vercel.app/)).\n` +
-              `3. [Peroliment](peroliment.md) — Interactive Periodic Table with OpenCV integration ([Live Demo](https://peroliment.vercel.app)).\n` +
-              `4. [Coca-Cola 3D](coca-cola.md) — Interactive 3D Web experience using Three.js.\n` +
-              `5. [CUPID](cupid.md) — Interactive web application ([Live Demo](https://cupid-app.vercel.app)).\n` +
-              `6. [Password Manager](password-manager.md) — Credential management and security tool.\n\n` +
-              `Browse [All Projects](projects.md) to explore them in detail!`,
-        files: ['projects.md']
-      };
-    }
-
-    // 12. About Chetas / Who are you / General overview
-    if (/\b(chetas|who|about|tell me|intro|introduction|background|yourself|him)\b/i.test(q)) {
-      return {
-        text: `**Chetas Patel** is a first-year Computer Science & Engineering student specializing in **AI and Machine Learning** at Newton School of Technology (ADYPU, Pune).\n\n` +
-              `He is passionate about software engineering, computer vision, and building impactful, practical applications. His portfolio highlights hands-on work with C++, Python, JavaScript, Three.js, and OpenCV across projects in smart agriculture ([Tilth](tilth.md)), accessibility ([Bridge](bridge.md)), and interactive 3D graphics ([Coca-Cola](coca-cola.md)).\n\n` +
-              `Explore his [About Me](about.md) page or [Portfolio Overview](README.md) to learn more!`,
-        files: ['about.md', 'README.md']
-      };
-    }
-
-    // Default Fallback
+    // Default overview
     return {
-      text: `I'm Chetas Patel’s portfolio workspace assistant. I can help answer questions about his background, projects, skills, education, contact info, or share his resume.\n\n` +
-            `Try exploring:\n` +
-            `- [Portfolio Overview](README.md)\n` +
-            `- [About Chetas](about.md)\n` +
-            `- [Featured Projects](projects.md)\n` +
-            `- [Toolkit & Skills](toolkit.md)\n` +
-            `- [Education](education.md)\n` +
-            `- [Download Resume](resume.md)\n` +
-            `- [Contact Chetas](contact.md)`,
+      text: `Hello! I am Chetas Patel's portfolio assistant. You can ask me about:\n\n` +
+            `- **S&AI Contributions:** 10 verified pull requests on \`S-AI-Projects/algo\` ([Open Contributions](contributions.md))\n` +
+            `- **Featured Projects:** [Tilth](tilth.md) (AgriTech), [Bridge](bridge.md) (Sign-to-Speech), or [PQQ](pqq.md) (Tokenizer)\n` +
+            `- **Technical Skills:** C++, Python, HTML5, CSS3, Git, and OpenCV ([Open Toolkit](toolkit.md))\n` +
+            `- **Education & Hackathons:** [Education](education.md) & [Achievements](achievements.md)\n` +
+            `- **Resume:** Ask for his resume to download the verified PDF!`,
       files: ['README.md']
     };
   }
 
-  const api = {
-    plainText,
-    buildPortfolioContext,
-    createTextStreamer,
+  window.PortfolioAI = {
+    generateAgentResponse,
     streamStaticText,
-    containsKorean,
-    renderAnswer,
-    isDailyQuotaError,
-    isUpstreamRateLimitError,
-    isIncompleteModelOutputError,
-    generateAgentResponse
+    renderAnswer
   };
-
-  if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  if (typeof globalThis !== 'undefined') globalThis.PortfolioAI = api;
 })();
-
