@@ -1033,7 +1033,7 @@ I am always excited to connect, collaborate on AI/ML or software development pro
       document.body.classList.remove('booting');
       document.body.classList.add('ready');
       runTypewriter();
-    }, 300);
+    }, 2000);
   }
 
   if (document.readyState === 'loading') {
