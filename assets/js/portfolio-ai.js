@@ -202,8 +202,7 @@
         text: `You can reach Chetas Patel directly through the following channels:\n\n` +
               `- **Email:** [chetaspatel2008@gmail.com](mailto:chetaspatel2008@gmail.com)\n` +
               `- **Phone:** [+91 7610469950](tel:+917610469950)\n` +
-              `- **GitHub (Primary):** [github.com/orewachetas](https://github.com/orewachetas)\n` +
-              `- **GitHub (User Profile):** [github.com/chetaspatel2008](https://github.com/chetaspatel2008)\n` +
+              `- **GitHub:** [github.com/orewachetas](https://github.com/orewachetas)\n` +
               `- **LinkedIn:** [linkedin.com/in/chetas-patel-076449422](https://www.linkedin.com/in/chetas-patel-076449422/)\n` +
               `- **Location:** Pune, Maharashtra, India\n\n` +
               `You can explore the full [Contact](contact.md) page for more info!`,

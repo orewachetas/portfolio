@@ -544,8 +544,7 @@ I am always excited to connect, collaborate on AI/ML or software development pro
 
 - **Email:** [chetaspatel2008@gmail.com](mailto:chetaspatel2008@gmail.com)
 - **Phone:** [+91 7610469950](tel:+917610469950)
-- **GitHub (Primary):** [github.com/orewachetas](https://github.com/orewachetas)
-- **GitHub (Profile):** [github.com/chetaspatel2008](https://github.com/chetaspatel2008)
+- **GitHub:** [github.com/orewachetas](https://github.com/orewachetas)
 - **LinkedIn:** [linkedin.com/in/chetas-patel-076449422](https://www.linkedin.com/in/chetas-patel-076449422/)
 - **Location:** Pune, Maharashtra, India`
   };
