@@ -15,7 +15,7 @@ A professional, minimal, and evaluation-ready developer portfolio for **Chetas P
 |---|---:|---|:---:|
 | **About Me** | **1.0** | Concise 4-sentence overview detailing B.Tech degree, academic year, AI/ML specialization, technical focus (C++, Python, computer vision), and internship career objectives without generic buzzwords. | **Complete** |
 | **Technical Skills** | **1.5** | Categorized into Programming Languages, Frontend Development, Development Tools, and Technical Areas. Every skill is substantiated by direct links to project implementations, pull requests, or code repositories. | **Complete** |
-| **S&AI Open-Source Contributions** | **3.0** | Documenting all 10 verified pull requests on `S-AI-Projects/algo` with Task IDs, clickable PR links, code modification specifics, technical rationales, and live open status. Plus external PRs on OpenVINO and MiniGit. | **Complete** |
+| **Contributions** | **3.0** | Documenting all 10 verified pull requests on `S-AI-Projects/algo` with Task IDs, clickable PR links, code modification specifics, technical rationales, and live open status. Plus external PRs on OpenVINO and MiniGit. | **Complete** |
 | **Featured Projects** | **2.5** | Comprehensive architectural deep-dives for **Tilth** (AgriTech AI), **Bridge** (Sign-to-Speech Assistive Tech), and **PQQ & Tokenizer** (Language Internals), covering problem statements, solutions, 4-stage architectures, stacks, and individual contributions. Plus 5 secondary gallery projects. | **Complete** |
 | **Education & Achievements** | **1.0** | Verified enrollment at Newton School of Technology (B.Tech CSE AI/ML, 2026–2030), Hacktoberfest participation, Construct 2.0 Hackathon development, and NST Vanguards Team Echo milestone. | **Complete** |
 | **Contact & Communication** | **1.0** | Fully functional contact channels: primary email (`chetaspatel2008@gmail.com`), GitHub (`orewachetas` and `chetaspatel2008`), LinkedIn, downloadable PDF resume, and direct mailto form. | **Complete** |
@@ -26,13 +26,13 @@ A professional, minimal, and evaluation-ready developer portfolio for **Chetas P
 
 - **Aesthetic Direction:** Modern dark-theme engineering design system inspired by minimalist developer tools. Black/near-black background (`#0c0c0e`), crisp borders (`#26262b`), silver typography (`#ededed`), zero external heavyweight frameworks.
 - **Responsive Architecture:** Flexbox and CSS Grid layout adapting smoothly across mobile (<640px), tablet (641px–960px), and desktop (>960px).
-- **Search System (`⌘K` / `Ctrl+K`):** Integrated modal search querying across all 10 S&AI PRs, featured projects, tools, skills, and academic milestones with smooth anchor scrolling and pulse highlights.
+- **Search System (`⌘K` / `Ctrl+K`):** Integrated modal search querying across all 10 contributions, featured projects, tools, skills, and academic milestones with smooth anchor scrolling and pulse highlights.
 - **Interactive Portfolio AI Assistant:** Zero-dependency client-side AI agent drawer (`portfolio-ai.js`) providing contextual answers to technical questions about Chetas's codebase, PR rationales, and projects.
 - **Verified Assets:** Links directly to the verified `Chetas_Patel_Resume.pdf` file bundled in `assets/files/`.
 
 ---
 
-## Verified S&AI Pull Requests (`S-AI-Projects/algo`)
+## Verified Contributions (`S-AI-Projects/algo`)
 
 1. **Task #50 (R61-T050) — PR #83:** *Fix #50: Add mutation testing and executable verification for Combination Sum* ([PR Link](https://github.com/S-AI-Projects/algo/pull/83))
 2. **Task #49 (R61-T049) — PR #80:** *Fix #49: Document resource scaling and copy semantics for Weighted Word Mapping* ([PR Link](https://github.com/S-AI-Projects/algo/pull/80))

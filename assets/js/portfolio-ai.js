@@ -102,17 +102,16 @@
               `- **Artificial Intelligence & Machine Learning:** Neural networks, pattern recognition, and predictive systems.\n` +
               `- **Software Development & Architecture:** Modular codebases, invariants, and clean systems design.\n` +
               `- **Programming Language Development:** Tokenization algorithms, lexical grammar analysis, and AST construction.\n` +
-              `- **Open-Source Development:** Active contributor to [S-AI-Projects/algo](contributions.md).\n\n` +
-              `Check out his [S&AI Contributions](contributions.md) to inspect pull requests supporting these skills!`,
-        files: ['toolkit.md', 'contributions.md']
+              `- **Open-Source & Collaborative Development:** Git workflows, collaborative project development, and open-source contributions.`,
+        files: ['toolkit.md']
       };
     }
 
-    // 3. S&AI Open-Source Contributions
-    if (/\b(sai|s&ai|contributions|contribution|pr|prs|pull request|pull requests|algo|task|tasks|combination sum|weighted word|bitap|odd even)\b/i.test(q)) {
+    // 3. Contributions
+    if (/\b(contributions|contribution|pr|prs|pull request|pull requests|algo|task|tasks|combination sum|weighted word|bitap|odd even|sai|s&ai)\b/i.test(q)) {
       return {
-        text: `### S&AI Open-Source Contributions (3.0 Marks)\n\n` +
-              `Chetas has submitted **10 verified pull requests** to the **S-AI-Projects/algo** repository under the S&AI Projects curriculum:\n\n` +
+        text: `### Contributions\n\n` +
+              `Chetas has submitted **10 verified pull requests** to the **algo** repository with extensive tests, benchmarks, and clean documentation:\n\n` +
               `- **Task #50 (PR #83):** Mutation testing and executable verification for Combination Sum in C++.\n` +
               `- **Task #49 (PR #80):** Copy semantics and \`const string&\` memory optimization for Weighted Word Mapping.\n` +
               `- **Task #48 (PR #66):** Contract boundaries and block reduction for RemovevomeR.\n` +
@@ -123,7 +122,7 @@
               `- **Task #43 (PR #54):** Queue reversal comparative analysis (iterative auxiliary stack vs recursive call frame).\n` +
               `- **Task #42 (PR #53):** Cocktail Shaker Sort boundary conditions and non-null assertions.\n` +
               `- **Task #41 (PR #51):** Modular exponentiation automated Python verification harness.\n\n` +
-              `All pull requests are actively open and verifiable on GitHub. Explore the full [S&AI Contributions](contributions.md) section!`,
+              `All pull requests are actively open and verifiable on GitHub. Explore the full [Contributions](contributions.md) section!`,
         files: ['contributions.md']
       };
     }
@@ -215,7 +214,7 @@
     // Default overview
     return {
       text: `Hello! I am Chetas Patel's portfolio assistant. You can ask me about:\n\n` +
-            `- **S&AI Contributions:** 10 verified pull requests on \`S-AI-Projects/algo\` ([Open Contributions](contributions.md))\n` +
+            `- **Contributions:** 10 verified pull requests on \`algo\` ([Open Contributions](contributions.md))\n` +
             `- **Featured Projects:** [Tilth](tilth.md) (AgriTech), [Bridge](bridge.md) (Sign-to-Speech), or [PQQ](pqq.md) (Tokenizer)\n` +
             `- **Technical Skills:** C++, Python, HTML5, CSS3, Git, and OpenCV ([Open Toolkit](toolkit.md))\n` +
             `- **Education & Hackathons:** [Education](education.md) & [Achievements](achievements.md)\n` +

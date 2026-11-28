@@ -10,15 +10,15 @@ First-year Computer Science and Engineering undergraduate student specializing i
 
 <div class="callout"><span class="metric">B.Tech CSE (AI & ML)</span> · Class of 2026–2030 (Expected) · Newton School of Technology</div>
 
-## Evaluation Quick Access
+## Quick Access
 
-- [S&AI Open-Source Contributions](contributions.md) — 10 verified pull requests on \`S-AI-Projects/algo\` with Task IDs, tests & rationales (3 Marks).
-- [Featured Technical Projects](projects.md) — Architectural deep-dives into Tilth, Bridge, and PQQ & Tokenizer (2.5 Marks).
-- [Toolkit & Skills](toolkit.md) — Categorized skills in Python, C++, HTML5, CSS3, Git & GitHub (1.5 Marks).
-- [Education & Academics](education.md) — Formal B.Tech curriculum and foundational coursework (0.5 Marks).
-- [Achievements](achievements.md) — Hacktoberfest, Construct 2.0 Hackathon, and NST Vanguards (0.5 Marks).
-- [About Me](about.md) — Academic background, technical focus, and career objectives (1 Mark).
-- [Contact Details](contact.md) — Functional email, GitHub, and LinkedIn channels (1 Mark).
+- [Contributions](contributions.md) — 10 verified open-source pull requests on \`algo\` with Task IDs, tests & rationales.
+- [Featured Technical Projects](projects.md) — Architectural deep-dives into Tilth, Bridge, and PQQ & Tokenizer.
+- [Toolkit & Skills](toolkit.md) — Categorized skills in Python, C++, HTML5, CSS3, Git & GitHub.
+- [Education & Academics](education.md) — Formal B.Tech curriculum and foundational coursework.
+- [Achievements](achievements.md) — Hacktoberfest, Construct 2.0 Hackathon, and NST Vanguards.
+- [About Me](about.md) — Academic background, technical focus, and career objectives.
+- [Contact Details](contact.md) — Functional email, GitHub, and LinkedIn channels.
 
 ## Explore Projects Directly
 
@@ -49,9 +49,9 @@ I am a first-year Computer Science and Engineering undergraduate student special
 - **Rigorous Verification:** Designing reproducible test suites, invariant checks, and edge-case contracts.
 - **Clear Documentation:** Writing unambiguous technical rationales and clean architectural specifications.`,
 
-    'contributions.md': `# S&AI Open-Source Contributions
+    'contributions.md': `# Contributions
 
-<div class="meta">TARGET REPOSITORY: S-AI-PROJECTS / ALGO (GITHUB ORG: S-AI-PROJECTS) · EVALUATION SECTION: 3.0 MARKS</div>
+<div class="meta">OPEN-SOURCE CODEBASES · ALGORITHMS · PULL REQUESTS</div>
 
 All 10 submitted pull requests on **[S-AI-Projects/algo](https://github.com/S-AI-Projects/algo)** are documented below with verified Task IDs, direct clickable GitHub PR hyperlinks, code modification details, technical rationales, and live PR statuses.
 
@@ -536,7 +536,7 @@ I am always excited to connect, collaborate on AI/ML or software development pro
   const sectionPrompts = {
     'README.md': 'Give me an overview of Chetas Patel',
     'about.md': 'Tell me about Chetas’s background and technical focus',
-    'contributions.md': 'Show me Chetas’s S&AI open-source contributions',
+    'contributions.md': 'Show me Chetas’s contributions',
     'projects.md': 'Show me all of Chetas’s projects',
     'tilth.md': 'Tell me about Tilth — Smart Agriculture Platform',
     'bridge.md': 'Tell me about Bridge — Sign Language to Speech Converter',
@@ -553,7 +553,7 @@ I am always excited to connect, collaborate on AI/ML or software development pro
   };
 
   const topics = [
-    { key: 'contributions.md', aliases: ['sai', 's&ai', 'contributions', 'pull requests', 'prs', 'algo', 'tasks', 'combination sum', 'weighted word', 'bitap', 'odd even'], keywords: ['s-ai-projects', 'pull request', 'task #50', 'task #49', 'task #48', 'task #47', 'task #46', 'task #45', 'task #44', 'task #43', 'task #42', 'task #41'] },
+    { key: 'contributions.md', aliases: ['contributions', 'contribution', 'pull requests', 'prs', 'algo', 'tasks', 'combination sum', 'weighted word', 'bitap', 'odd even', 'sai', 's&ai'], keywords: ['s-ai-projects', 'pull request', 'task #50', 'task #49', 'task #48', 'task #47', 'task #46', 'task #45', 'task #44', 'task #43', 'task #42', 'task #41', 'algo'] },
     { key: 'tilth.md', aliases: ['tilth', 'agriculture', 'farming', 'crops', 'soil', 'farmer'], keywords: ['disease detection', 'smart agriculture', 'cultivation'] },
     { key: 'bridge.md', aliases: ['bridge', 'sign language', 'speech', 'deaf', 'accessibility', 'sign to speech'], keywords: ['gesture', 'converter', 'assistive'] },
     { key: 'pqq.md', aliases: ['pqq', 'tokenizer', 'compiler', 'lexer', 'parser', 'language', 'ast'], keywords: ['syntax', 'tokens', 'abstract syntax tree'] },
@@ -832,7 +832,7 @@ I am always excited to connect, collaborate on AI/ML or software development pro
     if (!searchResults) return;
     const q = query.trim().toLowerCase();
     if (!q) {
-      searchResults.innerHTML = '<p class="search-empty">Type to search S&AI PRs, skills, or projects…</p>';
+      searchResults.innerHTML = '<p class="search-empty">Type to search contributions, skills, or projects…</p>';
       return;
     }
 
