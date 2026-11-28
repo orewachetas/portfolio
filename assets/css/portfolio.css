@@ -955,6 +955,23 @@ button {
   border-top: 1px solid #2a2a2a;
 }
 
+.dialog-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog-footer-links a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.dialog-footer-links a:hover {
+  text-decoration: underline;
+}
+
 .profile-dialog-footer a {
   color: #3b82f6;
   text-decoration: none;
@@ -1040,4 +1057,33 @@ button {
 .profile-intro-text small {
   font-size: 11px;
   color: #9ca3af;
+}
+
+.profile-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.profile-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: #252528;
+  border: 1px solid #38383e;
+  color: #60a5fa !important;
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.profile-link-btn:hover {
+  background: #2f2f35;
+  border-color: #60a5fa;
+  color: #93c5fd !important;
 }

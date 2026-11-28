@@ -43,6 +43,11 @@ First-year Computer Science and Engineering undergraduate student specializing i
     <strong>Chetas Patel</strong>
     <span>First-year B.Tech in CSE (Artificial Intelligence & Machine Learning)</span>
     <small>Newton School of Technology (ADYPU, Pune) · Class of 2026–2030</small>
+    <div class="profile-links">
+      <a href="https://www.linkedin.com/in/chetas-patel-076449422/" target="_blank" rel="noopener noreferrer" class="profile-link-btn">LinkedIn ↗</a>
+      <a href="https://github.com/orewachetas" target="_blank" rel="noopener noreferrer" class="profile-link-btn">GitHub ↗</a>
+      <a href="assets/files/Chetas_Patel_Resume.pdf" download="Chetas_Patel_Resume.pdf" class="profile-link-btn">Resume (PDF) ⤓</a>
+    </div>
   </div>
 </div>
 
