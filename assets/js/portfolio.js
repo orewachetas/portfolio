@@ -34,6 +34,18 @@ First-year Computer Science and Engineering undergraduate student specializing i
 
 <div class="meta">CSE (AI & ML) · NEWTON SCHOOL OF TECHNOLOGY ADYPU · PUNE, INDIA</div>
 
+<div class="profile-intro-card">
+  <button type="button" class="profile-photo-button" id="aboutProfileTrigger" aria-label="Open full photo">
+    <img src="assets/images/chetas-patel.jpg" alt="Chetas Patel" class="profile-thumbnail">
+    <span class="photo-expand-badge">⤢ View Photo</span>
+  </button>
+  <div class="profile-intro-text">
+    <strong>Chetas Patel</strong>
+    <span>First-year B.Tech in CSE (Artificial Intelligence & Machine Learning)</span>
+    <small>Newton School of Technology (ADYPU, Pune) · Class of 2026–2030</small>
+  </div>
+</div>
+
 I am a first-year Computer Science and Engineering undergraduate student specializing in Artificial Intelligence and Machine Learning at Newton School of Technology (Ajeenkya DY Patil University, Pune). My technical foundation centers on C++, Python, data structures, and web technologies, with a strong practical focus on machine learning workflows and computer vision systems. Through collaborative hackathons and open-source contributions, I develop production-grade code modifications, invariant-driven testing harnesses, and software applications designed for accessibility and agriculture. My primary career objective is to secure technical software engineering and AI/ML internship opportunities where I can apply rigorous algorithmic problem-solving to real-world production systems.
 
 ## Core Technical Focus
@@ -621,6 +633,9 @@ I am always excited to connect, collaborate on AI/ML or software development pro
   const shareLinkInput = document.getElementById('shareLinkInput');
   const copyShareLinkButton = document.getElementById('copyShareLinkButton');
   const closeShareButton = document.getElementById('closeShareButton');
+  const profileTrigger = document.getElementById('profileTrigger');
+  const profileDialog = document.getElementById('profileDialog');
+  const closeProfileButton = document.getElementById('closeProfileButton');
   const moreButton = document.getElementById('moreButton');
   const moreMenu = document.getElementById('moreMenu');
   const toast = document.getElementById('toast');
@@ -890,6 +905,11 @@ I am always excited to connect, collaborate on AI/ML or software development pro
       return;
     }
 
+    if (e.target.closest('#profileTrigger, #aboutProfileTrigger, .profile-photo-button')) {
+      if (profileDialog) profileDialog.showModal();
+      return;
+    }
+
     if (e.target.closest('#moreButton')) {
       const isExpanded = moreButton.getAttribute('aria-expanded') === 'true';
       moreButton.setAttribute('aria-expanded', String(!isExpanded));
@@ -971,6 +991,20 @@ I am always excited to connect, collaborate on AI/ML or software development pro
 
     shareDialog.addEventListener('click', e => {
       if (e.target === shareDialog) shareDialog.close();
+    });
+  }
+
+  if (profileDialog) {
+    if (profileTrigger) {
+      profileTrigger.addEventListener('click', () => profileDialog.showModal());
+    }
+
+    if (closeProfileButton) {
+      closeProfileButton.addEventListener('click', () => profileDialog.close());
+    }
+
+    profileDialog.addEventListener('click', e => {
+      if (e.target === profileDialog) profileDialog.close();
     });
   }
 

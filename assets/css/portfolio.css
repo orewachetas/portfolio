@@ -294,11 +294,69 @@ button {
 .side-account {
   margin-top: auto;
   border-top: 1px solid #303030;
-  padding: 11px 5px 3px;
+  padding: 10px 8px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   font-size: 12px;
+  background: transparent;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  color: inherit;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.side-account:hover {
+  background: #232323;
+}
+
+.avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #444;
+  flex-shrink: 0;
+  display: block;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.side-account:hover .avatar-img {
+  transform: scale(1.06);
+  border-color: #3b82f6;
+}
+
+.side-account-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.side-account-info strong {
+  font-size: 12px;
+  font-weight: 500;
+  color: #ededed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-account-info small {
+  display: block;
+  color: #888;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-account:hover .side-account-info small {
+  color: #aaa;
 }
 
 .avatar {
@@ -310,12 +368,6 @@ button {
   border-radius: 50%;
   font-size: 10px;
   font-weight: 600;
-}
-
-.side-account small {
-  display: block;
-  color: #888;
-  font-size: 10px;
 }
 
 /* Chat Main View */
@@ -861,4 +913,131 @@ button {
   .suggestions {
     grid-template-columns: 1fr;
   }
+}
+
+/* Profile Photo Dialog */
+.profile-dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid #3a3a3a;
+  border-radius: 14px;
+  background: #1c1c1e;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+}
+
+.profile-photo-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid #333;
+  margin: 12px 0 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-photo-full {
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-dialog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #888;
+  padding-top: 10px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.profile-dialog-footer a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.profile-dialog-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Profile Card in About page */
+.profile-intro-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  margin: 14px 0 20px;
+  background: #1a1a1c;
+  border: 1px solid #2f2f33;
+  border-radius: 10px;
+}
+
+.profile-photo-button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-photo-button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+.profile-thumbnail {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #444;
+  display: block;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-photo-button:hover .profile-thumbnail {
+  transform: scale(1.06);
+  border-color: #3b82f6;
+}
+
+.photo-expand-badge {
+  display: block;
+  font-size: 10px;
+  color: #60a5fa;
+  text-align: center;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.profile-intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-intro-text strong {
+  font-size: 15px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.profile-intro-text span {
+  font-size: 13px;
+  color: #d1d5db;
+  line-height: 1.4;
+}
+
+.profile-intro-text small {
+  font-size: 11px;
+  color: #9ca3af;
 }

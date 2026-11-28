@@ -85,10 +85,13 @@
         <button class="tree-file" type="button" data-file="contact.md"><span aria-hidden="true">◌</span> Contact</button>
       </nav>
 
-      <div class="side-account">
-        <span class="avatar" aria-hidden="true">CP</span>
-        <span>Chetas Patel<small>B.Tech CSE (AI & ML)</small></span>
-      </div>
+      <button class="side-account" id="profileTrigger" type="button" aria-haspopup="dialog" aria-label="View Chetas Patel profile photo">
+        <img class="avatar-img" src="assets/images/chetas-patel.jpg" alt="Chetas Patel" width="32" height="32">
+        <span class="side-account-info">
+          <strong>Chetas Patel</strong>
+          <small>B.Tech CSE (AI & ML) · View Photo</small>
+        </span>
+      </button>
     </aside>
 
     <!-- Main Chat Workspace -->
@@ -176,6 +179,24 @@
     <div class="share-link-row">
       <input id="shareLinkInput" type="url" readonly>
       <button id="copyShareLinkButton" type="button">Copy link</button>
+    </div>
+  </dialog>
+
+  <!-- Profile Photo Dialog -->
+  <dialog id="profileDialog" class="utility-dialog profile-dialog" aria-labelledby="profilePhotoTitle">
+    <div class="utility-dialog-header">
+      <div>
+        <h2 id="profilePhotoTitle">Chetas Patel</h2>
+        <p>B.Tech CSE (AI & ML) · Newton School of Technology</p>
+      </div>
+      <button type="button" class="dialog-close" id="closeProfileButton" aria-label="Close photo">×</button>
+    </div>
+    <div class="profile-photo-wrap">
+      <img src="assets/images/chetas-patel.jpg" alt="Chetas Patel" class="profile-photo-full">
+    </div>
+    <div class="profile-dialog-footer">
+      <span>Pune, India · First-Year Undergraduate</span>
+      <a href="https://github.com/orewachetas" target="_blank" rel="noopener noreferrer">@orewachetas ↗</a>
     </div>
   </dialog>
 
