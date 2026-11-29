@@ -15,6 +15,10 @@
     'will', 'with', 'you', 'your'
   ]);
 
+  const IGNORED_SEARCH_WORDS = new Set([
+    'chetas', 'patel', 'he', 'him', 'his', 'this', 'person', 'portfolio', 'workspace', 'work', 'tell', 'show'
+  ]);
+
   function plainText(content) {
     return String(content || '')
       .replace(/<img\b[^>]*\balt=["']([^"']*)["'][^>]*>/gi, '$1')
@@ -76,6 +80,7 @@
         return `<a href="${target}" target="_blank" rel="noreferrer">${label} ↗</a>`;
       });
 
+    html = html.replace(/<blockquote>\s*<\/blockquote>/g, '');
     return html;
   }
 
@@ -85,77 +90,83 @@
   function normalizePronouns(query) {
     let s = query.trim().toLowerCase().replace(/[?!.,;]+$/, '');
 
-    // Identity / About queries referring to Chetas as "he", "him", "this person"
-    if (/^(who('s| is) (he|him|this|this person|the dev|the developer|the author))$/i.test(s) ||
-        /^(tell me about (him|this person|the developer))$/i.test(s) ||
-        /^(about him)$/i.test(s) ||
-        /^(introduce (him|this person))$/i.test(s) ||
-        /^(what does (he|this person) do)$/i.test(s) ||
-        /^(what is (his|this person's) (background|bio|biography|profile|story))$/i.test(s)) {
+    // Identity / About queries
+    if (/\b(who('s| is) (he|him|this|this person|the dev|the developer|the author))\b/i.test(s) ||
+        /\b(tell me about (him|this person|the developer))\b/i.test(s) ||
+        /\b(about him)\b/i.test(s) ||
+        /\b(introduce (him|this person))\b/i.test(s) ||
+        /\b(what (does (he|this person) do|(he|this person) does))\b/i.test(s) ||
+        /\b(what is (his|this person's) (background|bio|biography|profile|story))\b/i.test(s)) {
       return 'who is chetas';
     }
 
+    // Best / Top project queries
+    if (/\b(top|best|flagship|main|favorite|biggest|most impressive|proudest)\s*(project|app|work|creation|software)\b/i.test(s) ||
+        /\b(project|app).*(top|best|flagship|main|most impressive)\b/i.test(s)) {
+      return 'top best project';
+    }
+
     // Projects queries
-    if (/^(what (did|has) (he|this person) (build|built|make|made|created?|done|worked on))$/i.test(s) ||
-        /^(what are (his|this person's) (projects?|creations?|apps?))$/i.test(s) ||
-        /^((his|this person's) (projects?|work))$/i.test(s) ||
-        /^(show (me )?(his|this person's) (projects?|work))$/i.test(s) ||
-        /^(what (did|has) (he|this person) develop)$/i.test(s)) {
+    if (/\b(what (did|has) (he|this person) (build|built|make|made|created?|done|worked on))\b/i.test(s) ||
+        /\b(what are (his|this person's) (projects?|creations?|apps?))\b/i.test(s) ||
+        /\b((his|this person's) (projects?|work))\b/i.test(s) ||
+        /\b(show (me )?(his|this person's) (projects?|work))\b/i.test(s) ||
+        /\b(what (did|has) (he|this person) develop)\b/i.test(s) ||
+        /\b(projects?|apps?|applications?)\b/i.test(s)) {
       return 'all projects';
     }
 
     // Skills / Stack queries
-    if (/^(what does (he|this person) (know|do|code in))$/i.test(s) ||
-        /^(what (are|is) (his|this person's) (skills?|tech\s*stack|tools?|languages?))$/i.test(s) ||
-        /^(what can (he|this person) do)$/i.test(s) ||
-        /^(what is (he|this person) good at)$/i.test(s) ||
-        /^((his|this person's) (skills?|tech\s*stack|toolkit))$/i.test(s)) {
+    if (/\b(what does (he|this person) (know|do|code in))\b/i.test(s) ||
+        /\b(what (are|is) (his|this person's) (skills?|tech\s*stack|tools?|languages?))\b/i.test(s) ||
+        /\b(what can (he|this person) do)\b/i.test(s) ||
+        /\b(what is (he|this person) good at)\b/i.test(s) ||
+        /\b((his|this person's) (skills?|tech\s*stack|toolkit))\b/i.test(s)) {
       return 'toolkit and skills';
     }
 
     // Education queries
-    if (/^(where does (he|this person) (study|go to college))$/i.test(s) ||
-        /^(which college is (he|this person) in)$/i.test(s) ||
-        /^(what is (his|this person's) (education|college|degree))$/i.test(s) ||
-        /^(what year is (he|this person) in)$/i.test(s) ||
-        /^(when does (he|this person) graduate)$/i.test(s) ||
-        /^(is (he|this person) a student)$/i.test(s) ||
-        /^((his|this person's) education)$/i.test(s)) {
+    if (/\b(where (did|does|is|has) (he|this person|chetas) (study|studied|studying|learn|learned|go|gone|attend|attended|went))\b/i.test(s) ||
+        /\b((what|which) (college|university|school|institution) (did|does|is|has) (he|this person|chetas))\b/i.test(s) ||
+        /\b((what|which) degree (did|does|is|has) (he|this person|chetas))\b/i.test(s) ||
+        /\b((where|what) (is|was) (his|this person's|chetas('s)?) (college|university|school|education|degree))\b/i.test(s) ||
+        /\b(where did he studied|where did he study|where does he study|where did he go to college|which college is he in)\b/i.test(s) ||
+        /\b((his|this person's) education)\b/i.test(s)) {
       return 'education';
     }
 
     // Contributions queries
-    if (/^(what are (his|this person's) (contributions?|pull requests?|prs?))$/i.test(s) ||
-        /^(what did (he|this person) contribute)$/i.test(s) ||
-        /^(what has (he|this person) contributed)$/i.test(s) ||
-        /^((his|this person's) (contributions?|prs?))$/i.test(s)) {
+    if (/\b(what are (his|this person's) (contributions?|pull requests?|prs?))\b/i.test(s) ||
+        /\b(what did (he|this person) contribute)\b/i.test(s) ||
+        /\b(what has (he|this person) contributed)\b/i.test(s) ||
+        /\b((his|this person's) (contributions?|prs?))\b/i.test(s)) {
       return 'contributions';
     }
 
     // PR status queries
-    if (/^(are (his|this person's) prs? merged|did (his|this person's) prs? get merged|why are (his|this person's) prs? open)$/i.test(s)) {
+    if (/\b(are (his|this person's) prs? merged|did (his|this person's) prs? get merged|why are (his|this person's) prs? open)\b/i.test(s)) {
       return 'are your prs merged';
     }
 
     // Contact queries
-    if (/^(how (can i|to) (contact|reach|talk to|message) (him|this person))$/i.test(s) ||
-        /^((his|this person's) (email|phone|linkedin|github|contact))$/i.test(s) ||
-        /^(where is (he|this person) (from|located|based|staying|living))$/i.test(s)) {
+    if (/\b(how (can i|to) (contact|reach|talk to|message) (him|this person))\b/i.test(s) ||
+        /\b((his|this person's) (email|phone|linkedin|github|contact))\b/i.test(s) ||
+        /\b(where is (he|this person) (from|located|based|staying|living))\b/i.test(s)) {
       return 'contact chetas';
     }
 
     // Resume queries
-    if (/^((his|this person's) (resume|cv)|can i see (his|this person's) resume|download (his|this person's) resume|show (his|this person's) resume)$/i.test(s)) {
+    if (/\b((his|this person's) (resume|cv)|can i see (his|this person's) resume|download (his|this person's) resume|show (his|this person's) resume)\b/i.test(s)) {
       return 'resume';
     }
 
     // Hiring / Internship queries
-    if (/^(why should (we|i) hire (him|this person)|can (we|i) hire (him|this person)|is (he|this person) (open|available|looking) (for|to) internships?)$/i.test(s)) {
+    if (/\b(why should (we|i) hire (him|this person)|can (we|i) hire (him|this person)|is (he|this person) (open|available|looking) (for|to) internships?)\b/i.test(s)) {
       return 'why hire chetas';
     }
 
     // Achievements queries
-    if (/^(what are (his|this person's) achievements?|what hackathons did (he|this person) do)$/i.test(s)) {
+    if (/\b(what are (his|this person's) achievements?|what hackathons did (he|this person) do)\b/i.test(s)) {
       return 'achievements';
     }
 
@@ -163,21 +174,18 @@
   }
 
   /**
-   * Helper to search through files semantically if exact intent pattern doesn't fire
+   * Clean semantic search fallback across workspace files
+   * NEVER outputs broken blockquotes (>) or empty vertical bars.
    */
   function semanticSearchFiles(q, files) {
     if (!files) return null;
     const cleanQ = q.toLowerCase();
-    const hasPronoun = /\b(he|him|his|this person|the dev|the developer|the author)\b/i.test(cleanQ);
 
-    let searchTerms = cleanQ
+    // Extract genuine topical search terms (filtering stop words and ambient terms like 'chetas')
+    const searchTerms = cleanQ
       .replace(/[^a-z0-9\s+#]/g, ' ')
       .split(/\s+/)
-      .filter(w => w.length > 1 && !STOP_WORDS.has(w));
-
-    if (hasPronoun && !searchTerms.includes('chetas')) {
-      searchTerms.push('chetas');
-    }
+      .filter(w => w.length > 2 && !STOP_WORDS.has(w) && !IGNORED_SEARCH_WORDS.has(w));
 
     if (!searchTerms.length) return null;
 
@@ -186,7 +194,9 @@
     let bestFile = null;
 
     for (const [fileName, rawContent] of Object.entries(files)) {
-      if (fileName === 'resume.md') continue;
+      // Exclude README.md and resume.md from generic semantic fallback to avoid false positives
+      if (fileName === 'resume.md' || fileName === 'README.md') continue;
+
       const text = plainText(rawContent);
       const sections = text.split(/(?=\n#{1,3}\s)/);
 
@@ -196,10 +206,10 @@
 
         for (const term of searchTerms) {
           if (lowerSection.includes(term)) {
-            score += 2;
+            score += 3;
             const headingMatch = section.match(/^#+\s*(.*)/);
             if (headingMatch && headingMatch[1].toLowerCase().includes(term)) {
-              score += 4;
+              score += 6;
             }
           }
         }
@@ -212,17 +222,23 @@
       }
     }
 
-    if (bestScore >= 3 && bestSection) {
+    if (bestScore >= 5 && bestSection) {
       const cleanSnippet = bestSection
+        .replace(/<[^>]*>/g, '')
+        .replace(/^#+\s+/gm, '')
         .split('\n')
-        .slice(0, 6)
-        .join('\n')
-        .replace(/^[#-]+\s*/, '');
+        .map(line => line.trim())
+        .filter(line => line.length > 0 && !line.startsWith('TARGET REPOSITORY:'))
+        .slice(0, 4)
+        .join('\n\n');
+
+      const title = bestFile.replace('.md', '');
+      const displayTitle = title.charAt(0).toUpperCase() + title.slice(1);
 
       return {
-        text: `Here is the most relevant information from Chetas's workspace:\n\n` +
-              `> ${cleanSnippet.replace(/\n/g, '\n> ')}\n\n` +
-              `For full details, explore [${bestFile.replace('.md', '')}](${bestFile})!`,
+        text: `### Overview: ${displayTitle}\n\n` +
+              `${cleanSnippet}\n\n` +
+              `For full details, explore [${displayTitle}](${bestFile})!`,
         files: [bestFile]
       };
     }
@@ -232,13 +248,11 @@
 
   /**
    * Comprehensive intelligent agent logic that accurately answers questions about Chetas
-   * Fully supports third-person pronouns ("he", "him", "his").
    */
   function generateAgentResponse(query, files) {
     const rawQ = query.trim().toLowerCase();
     const q = normalizePronouns(rawQ);
 
-    // Helper to test regex against either raw query or normalized query
     const match = re => re.test(rawQ) || re.test(q);
 
     // 1. Greetings & Small Talk
@@ -266,7 +280,7 @@
     }
 
     // 2. Identity, Bio & Overview ("Who is he", "Who is Chetas", "Tell me about him", "About him")
-    if (match(/\b(who (is|was) (he|him|chetas|this|this person|the dev|the developer|the author)|who's (he|chetas|this)|about (him|chetas|this person)|tell me about (him|chetas|yourself|this person)|introduce (him|chetas|yourself|this person)|who are you|what does (he|chetas) do|what is (his|chetas('s)?) (background|bio|biography|profile|story)|background|biography|bio|profile|summary)\b/i) || q === 'who is chetas') {
+    if (match(/\b(who (is|was) (he|him|chetas|this|this person|the dev|the developer|the author)|who's (he|chetas|this)|about (him|chetas|this person)|tell me about (him|chetas|yourself|this person)|introduce (him|chetas|yourself|this person)|who are you|what (does (he|chetas) do|(he|chetas) does)|what is (his|chetas('s)?) (background|bio|biography|profile|story)|background|biography|bio|profile|summary)\b/i) || q === 'who is chetas') {
       return {
         text: `### About Chetas Patel\n\n` +
               `**Chetas Patel** is a first-year Computer Science and Engineering undergraduate student specializing in **Artificial Intelligence and Machine Learning** at **Newton School of Technology** (Ajeenkya DY Patil University, Pune).\n\n` +
@@ -287,22 +301,138 @@
       };
     }
 
-    // 4. Internships, Jobs & Hiring ("Are you open to internships?", "Why should we hire him?", "Can I hire him?")
-    if (match(/\b(hire|interns?|internships?|jobs?|opportunit(y|ies)|work with|employment|why hire|hire (him|chetas)|looking for|can (he|chetas) work|is (he|chetas) (available|open|looking)|why should (we|i) hire (him|chetas)|why (hire|select|choose) (him|chetas))\b/i) || q === 'why hire chetas') {
+    // 4. Specific Projects Check FIRST (Tilth, Bridge, PQQ, Peroliment, Coca-Cola, Cupid, Password Manager)
+    if (match(/\b(tilth|agri|agriculture|crop|crops|soil|farming|farmer|disease detection|team echo|vanguards)\b/i)) {
       return {
-        text: `### Internship & Career Aspirations\n\n` +
-              `**Yes!** Chetas is actively seeking early-career **software engineering and AI/ML internship opportunities** where he can contribute to production systems, algorithmic problem solving, and machine learning pipelines.\n\n` +
-              `**Why Chetas is a strong candidate:**\n` +
-              `1. **Rigorous Algorithmic Foundation:** Strong command of data structures, complexity trade-offs, and invariants in **C++**.\n` +
-              `2. **Hands-On AI/ML & Vision:** Practical experience applying **Python** and **OpenCV** to real problems like agricultural disease detection (**Tilth**) and assistive tech (**Bridge**).\n` +
-              `3. **Open-Source Track Record:** 10 verified pull requests with comprehensive mutation tests, reproducible test suites, and clear engineering rationales.\n` +
-              `4. **Fast Learner & Team Player:** Hacktoberfest participant, Construct 2.0 hackathon builder, and NST Vanguards Team Echo strategist.\n\n` +
-              `Feel free to reach out directly via [Contact](contact.md) or download his [Resume](resume.md)!`,
-        files: ['contact.md', 'resume.md']
+        text: `### Tilth — Smart Agriculture Platform\n\n` +
+              `**Tilth** is an agricultural knowledge and soil health platform built to empower growers across India:\n\n` +
+              `- **Problem Statement:** Smallholder farmers often lack affordable, accessible tools to assess soil quality and identify crop diseases before yields are lost.\n` +
+              `- **Solution:** Soil image scanning, soil texture and nutrient quality analysis, localized crop recommendation algorithms, and plant pathology detection.\n` +
+              `- **Chetas's Contribution:** Originated in **NST Vanguards** where Chetas served as **Strategist & Researcher** in **Team Echo**. He conducted comprehensive research on Indian agricultural datasets, evaluated computer vision disease-classification models, and structured educational cultivation tutorials.\n` +
+              `- **Tech Stack:** Python, OpenCV, HTML5, CSS3, Vercel.\n` +
+              `- **Live Link:** [tilthsoil.vercel.app](https://tilthsoil.vercel.app)\n` +
+              `- **Repository:** [github.com/orewachetas/tilth-](https://github.com/orewachetas/tilth-)\n\n` +
+              `Read the full architecture breakdown in [Tilth](tilth.md)!`,
+        files: ['tilth.md']
       };
     }
 
-    // 5. Specific PR Status Inquiry ("Are his PRs merged?", "Why are they open?", "Status of his contributions")
+    if (match(/\b(bridge|sign language|sign-to-speech|sign to speech|speech|deaf|accessibility|isl|construct 2\.0|gesture)\b/i)) {
+      return {
+        text: `### Bridge — Sign Language to Speech Converter\n\n` +
+              `**Bridge** is an assistive communication application developed during the **Construct 2.0 Hackathon**:\n\n` +
+              `- **Problem Statement:** Significant communication barriers exist between deaf individuals using Indian Sign Language (ISL) and hearing individuals who don't understand sign language.\n` +
+              `- **Solution:** Detects and classifies sign gestures in real time, converting recognized gestures into audible spoken English/Hindi via the browser's Web Speech API synthesis engine.\n` +
+              `- **Chetas's Contribution:** Implemented gesture classification logic, state synchronization, and audio playback synthesis.\n` +
+              `- **Tech Stack:** React, Vite, Web Speech API, Firebase, Vercel.\n` +
+              `- **Live Demo:** [bridge-eosin-eta.vercel.app](https://bridge-eosin-eta.vercel.app/)\n` +
+              `- **Repository:** [github.com/orewachetas/signal-ISL](https://github.com/orewachetas/signal-ISL)\n\n` +
+              `Explore the full architecture in [Bridge](bridge.md)!`,
+        files: ['bridge.md']
+      };
+    }
+
+    if (match(/\b(pqq|tokenizer|compiler|parser|lexer|ast|language internals|programming language)\b/i)) {
+      return {
+        text: `### PQQ & Tokenizer — Language Internals\n\n` +
+              `**PQQ** is Chetas's exploratory programming language and tokenizer engine built in Python:\n\n` +
+              `- **Motivation:** Understanding compiler and interpreter mechanics from first principles rather than relying on high-level black-box tools.\n` +
+              `- **Implementation:** Features regex-based lexical tokenization, keyword vs. identifier disambiguation, literal parsing, and Abstract Syntax Tree (AST) node generation.\n` +
+              `- **Engineering Value:** Demonstrates deep curiosity about how code is parsed, validated, and executed at the grammar level.\n` +
+              `- **Live Playground:** [tokenizer-eosin-eight.vercel.app](https://tokenizer-eosin-eight.vercel.app/)\n` +
+              `- **Repository:** [github.com/orewachetas/Tokenizer](https://github.com/orewachetas/Tokenizer)\n\n` +
+              `Read the technical design in [PQQ & Tokenizer](pqq.md)!`,
+        files: ['pqq.md']
+      };
+    }
+
+    if (match(/\b(peroliment|periodic table|chemistry|elements)\b/i)) {
+      return {
+        text: `### Peroliment — Periodic Table & OpenCV\n\n` +
+              `**Peroliment** is an educational STEM application bridging chemistry and computer vision:\n\n` +
+              `- **Objective:** Interactive exploration of chemical elements and properties using real-time computer vision detection with OpenCV.\n` +
+              `- **Tech Stack:** Python, OpenCV, Computer Vision, HTML/CSS.\n` +
+              `- **Repository:** [github.com/orewachetas/peroliment](https://github.com/orewachetas/peroliment)\n\n` +
+              `View details in [Peroliment](peroliment.md)!`,
+        files: ['peroliment.md']
+      };
+    }
+
+    if (match(/\b(coca[\s-]?cola|cocacola|3d web|webgl|soda can|3d can)\b/i)) {
+      return {
+        text: `### Coca-Cola — Interactive 3D Web Experience\n\n` +
+              `A high-fidelity spatial brand showcase featuring real-time 3D rendering:\n\n` +
+              `- **Highlights:** Interactive 3D can geometry, WebGL rendering canvas, responsive camera movement, and smooth mouse-tracking choreography.\n` +
+              `- **Repository:** [github.com/orewachetas/coca-cola](https://github.com/orewachetas/coca-cola)\n\n` +
+              `Explore more in [Coca-Cola](coca-cola.md)!`,
+        files: ['coca-cola.md']
+      };
+    }
+
+    if (match(/\b(cupid)\b/i)) {
+      return {
+        text: `### CUPID — Interactive Web Application\n\n` +
+              `**CUPID** is a modern frontend web application focused on interactive, responsive user experiences and deployed on Vercel.\n\n` +
+              `- **Repository:** [github.com/orewachetas/CUPID](https://github.com/orewachetas/CUPID)\n\n` +
+              `Learn more in [CUPID](cupid.md)!`,
+        files: ['cupid.md']
+      };
+    }
+
+    if (match(/\b(password manager|passwords|vault|credentials)\b/i)) {
+      return {
+        text: `### Password Manager\n\n` +
+              `A standalone Python security utility exploring cryptographic credential vaults, password hashing, and local encrypted key-value storage.\n\n` +
+              `- **Repository:** [github.com/orewachetas/Password-Manager](https://github.com/orewachetas/Password-Manager)\n\n` +
+              `Learn more in [Password Manager](password-manager.md)!`,
+        files: ['password-manager.md']
+      };
+    }
+
+    // 5. Best / Top Project Inquiries ("What is the top best project of Chetas?", "His best project")
+    if (match(/\b(top|best|flagship|main|favorite|biggest|most impressive|proudest)\s*(project|app|work|creation|software)\b/i) ||
+        match(/\b(project|app).*(top|best|flagship|main|most impressive)\b/i) ||
+        q === 'top best project') {
+      return {
+        text: `### Top Projects by Chetas Patel\n\n` +
+              `Chetas's most technically impressive and high-impact projects are:\n\n` +
+              `1. **[Tilth — Smart Agriculture Platform](tilth.md) (Top AI/ML Project):**\n` +
+              `   - **Domain:** Artificial Intelligence & Agricultural Technology\n` +
+              `   - **Highlights:** Soil image scanning, texture and nutrient analysis, localized crop recommendation algorithms, and plant disease detection for farmers across India.\n` +
+              `   - **Chetas's Role:** Strategist & Researcher in **Team Echo** (NST Vanguards), evaluating computer vision models and Indian agricultural datasets.\n` +
+              `   - **Live App:** [tilthsoil.vercel.app](https://tilthsoil.vercel.app)\n\n` +
+              `2. **[Bridge — Sign to Speech Converter](bridge.md) (Top Assistive Project):**\n` +
+              `   - **Domain:** Accessibility & Audio Synthesis\n` +
+              `   - **Highlights:** Built during the **Construct 2.0 Hackathon**, translating real-time Indian Sign Language (ISL) gestures into spoken audio via the Web Speech API.\n` +
+              `   - **Live App:** [bridge-eosin-eta.vercel.app](https://bridge-eosin-eta.vercel.app/)\n\n` +
+              `3. **[PQQ & Tokenizer](pqq.md) (Compiler Internals):**\n` +
+              `   - **Domain:** Programming Language Development\n` +
+              `   - **Highlights:** Tokenization state machines, regex grammar parsing, and AST construction in Python from first principles.\n\n` +
+              `Explore all his engineering work in [All Projects](projects.md)!`,
+        files: ['tilth.md', 'bridge.md', 'projects.md']
+      };
+    }
+
+    // 6. General Projects Inquiries ("What projects did he build?", "Show projects", "His work")
+    if (match(/\b(projects?|apps?|applications?|software|creations?|portfolio work)\b/i) ||
+        match(/\b(built|build|developed?|created?|made|make)\b/i) ||
+        q === 'all projects') {
+      return {
+        text: `### Featured Technical Projects\n\n` +
+              `Chetas has designed and built software systems spanning AI/ML, assistive accessibility, language internals, and web utilities:\n\n` +
+              `1. **[Tilth — Smart Agriculture Platform](tilth.md):** AI soil analysis, crop recommendation engine, and pathology diagnosis for growers across India.\n` +
+              `2. **[Bridge — Sign to Speech Converter](bridge.md):** Real-time Indian Sign Language recognition into audible speech using Web Speech API (Construct 2.0 Hackathon).\n` +
+              `3. **[PQQ & Tokenizer](pqq.md):** Custom programming language compiler internals, tokenization state machines, and AST parsing in Python.\n` +
+              `4. **[Peroliment — Periodic Table & OpenCV](peroliment.md):** Interactive chemistry visualization powered by computer vision.\n` +
+              `5. **[Coca-Cola — Interactive 3D Web](coca-cola.md):** WebGL spatial brand visualization with scroll choreography.\n` +
+              `6. **[CUPID — Interactive Web App](cupid.md):** High-touch engaging frontend digital experience.\n` +
+              `7. **[Password Manager](password-manager.md):** Python utility exploring cryptographic credential vaults.\n\n` +
+              `Explore the complete catalog in [All Projects](projects.md)!`,
+        files: ['projects.md']
+      };
+    }
+
+    // 7. Pull Request Status Inquiry ("Are his PRs merged?", "Why are they open?")
     if (match(/\b(merged|are (the |his |your )?prs? merged|status of (the |his |your )?prs?|why (are they|is it) open|open prs?|will (it|they) count|did (his|the|your) (prs?|contributions?) get merged|are (his|the|your) (prs?|contributions?) open)\b/i) || q === 'are your prs merged') {
       return {
         text: `### Pull Request Status & Verification\n\n` +
@@ -315,7 +445,7 @@
       };
     }
 
-    // 6. Specific Contribution Tasks (Task #50 through Task #41)
+    // 8. Specific Contribution Tasks (Task #50 through Task #41)
     if (match(/\b(task\s*(#|no\.?|number)?\s*50|combination sum)\b/i)) {
       return {
         text: `### Task #50: Combination Sum in C++ (PR #83)\n\n` +
@@ -438,8 +568,8 @@
       };
     }
 
-    // 7. General Contributions Overview ("his contributions", "what did he contribute")
-    if (match(/\b(contributions?|pull requests?|prs?|open[\s-]?source|algo|openvino|minigit|what (did|has) (he|chetas) contributed?|(his|chetas('s)?) contributions?|(his|chetas('s)?) (pull requests?|prs?))\b/i) || q === 'contributions') {
+    // 9. General Contributions Overview ("his contributions", "what did he contribute")
+    if (match(/\b(contributions?|pull requests?|prs?|open[\s-]?source|algo|openvino|minigit)\b/i) || q === 'contributions') {
       return {
         text: `### Contributions\n\n` +
               `Chetas has submitted **10 verified pull requests** to the **algo** repository, focusing on algorithmic rigor, invariant proofs, and test automation:\n\n` +
@@ -459,127 +589,7 @@
       };
     }
 
-    // 8. Specific Project: Tilth ("What did he do in Tilth?", "his role in Tilth")
-    if (match(/\b(tilth|agri|agriculture|crop|crops|soil|farming|farmer|disease detection|team echo|vanguards)\b/i)) {
-      return {
-        text: `### Tilth — Smart Agriculture Platform\n\n` +
-              `**Tilth** is an agricultural knowledge and soil health platform built to empower growers across India:\n\n` +
-              `- **Problem Statement:** Smallholder farmers often lack affordable, accessible tools to assess soil quality and identify crop diseases before yields are lost.\n` +
-              `- **Solution:** Soil image scanning, soil texture and nutrient quality analysis, localized crop recommendation algorithms, and plant pathology detection.\n` +
-              `- **Chetas's Contribution:** Originated in **NST Vanguards** where Chetas served as **Strategist & Researcher** in **Team Echo**. He conducted comprehensive research on Indian agricultural datasets, evaluated computer vision disease-classification models, and structured educational cultivation tutorials.\n` +
-              `- **Tech Stack:** Python, OpenCV, HTML5, CSS3, Vercel.\n` +
-              `- **Live Link:** [tilthsoil.vercel.app](https://tilthsoil.vercel.app)\n` +
-              `- **Repository:** [github.com/orewachetas/tilth-](https://github.com/orewachetas/tilth-)\n\n` +
-              `Read the full architecture breakdown in [Tilth](tilth.md)!`,
-        files: ['tilth.md']
-      };
-    }
-
-    // 9. Specific Project: Bridge ("What did he build for Bridge?", "his sign language project")
-    if (match(/\b(bridge|sign language|sign-to-speech|sign to speech|speech|deaf|accessibility|isl|construct 2\.0|gesture)\b/i)) {
-      return {
-        text: `### Bridge — Sign Language to Speech Converter\n\n` +
-              `**Bridge** is an assistive communication application developed during the **Construct 2.0 Hackathon**:\n\n` +
-              `- **Problem Statement:** Significant communication barriers exist between deaf individuals using Indian Sign Language (ISL) and hearing individuals who don't understand sign language.\n` +
-              `- **Solution:** Detects and classifies sign gestures in real time, converting recognized gestures into audible spoken English/Hindi via the browser's Web Speech API synthesis engine.\n` +
-              `- **Chetas's Contribution:** Implemented gesture classification logic, state synchronization, and audio playback synthesis.\n` +
-              `- **Tech Stack:** React, Vite, Web Speech API, Firebase, Vercel.\n` +
-              `- **Live Demo:** [bridge-eosin-eta.vercel.app](https://bridge-eosin-eta.vercel.app/)\n` +
-              `- **Repository:** [github.com/orewachetas/signal-ISL](https://github.com/orewachetas/signal-ISL)\n\n` +
-              `Explore the full architecture in [Bridge](bridge.md)!`,
-        files: ['bridge.md']
-      };
-    }
-
-    // 10. Specific Project: PQQ & Tokenizer ("What is his programming language?", "PQQ")
-    if (match(/\b(pqq|tokenizer|compiler|parser|lexer|ast|language internals|programming language)\b/i)) {
-      return {
-        text: `### PQQ & Tokenizer — Language Internals\n\n` +
-              `**PQQ** is Chetas's exploratory programming language and tokenizer engine built in Python:\n\n` +
-              `- **Motivation:** Understanding compiler and interpreter mechanics from first principles rather than relying on high-level black-box tools.\n` +
-              `- **Implementation:** Features regex-based lexical tokenization, keyword vs. identifier disambiguation, literal parsing, and Abstract Syntax Tree (AST) node generation.\n` +
-              `- **Engineering Value:** Demonstrates deep curiosity about how code is parsed, validated, and executed at the grammar level.\n` +
-              `- **Live Playground:** [tokenizer-eosin-eight.vercel.app](https://tokenizer-eosin-eight.vercel.app/)\n` +
-              `- **Repository:** [github.com/orewachetas/Tokenizer](https://github.com/orewachetas/Tokenizer)\n\n` +
-              `Read the technical design in [PQQ & Tokenizer](pqq.md)!`,
-        files: ['pqq.md']
-      };
-    }
-
-    // 11. Specific Project: Peroliment
-    if (match(/\b(peroliment|periodic table|chemistry|elements)\b/i)) {
-      return {
-        text: `### Peroliment — Periodic Table & OpenCV\n\n` +
-              `**Peroliment** is an educational STEM application bridging chemistry and computer vision:\n\n` +
-              `- **Objective:** Interactive exploration of chemical elements and properties using real-time computer vision detection with OpenCV.\n` +
-              `- **Tech Stack:** Python, OpenCV, Computer Vision, HTML/CSS.\n` +
-              `- **Repository:** [github.com/orewachetas/peroliment](https://github.com/orewachetas/peroliment)\n\n` +
-              `View details in [Peroliment](peroliment.md)!`,
-        files: ['peroliment.md']
-      };
-    }
-
-    // 12. Specific Project: Coca-Cola 3D Web
-    if (match(/\b(coca[\s-]?cola|cocacola|3d web|webgl|soda can|3d can)\b/i)) {
-      return {
-        text: `### Coca-Cola — Interactive 3D Web Experience\n\n` +
-              `A high-fidelity spatial brand showcase featuring real-time 3D rendering:\n\n` +
-              `- **Highlights:** Interactive 3D can geometry, WebGL rendering canvas, responsive camera movement, and smooth mouse-tracking choreography.\n` +
-              `- **Repository:** [github.com/orewachetas/coca-cola](https://github.com/orewachetas/coca-cola)\n\n` +
-              `Explore more in [Coca-Cola](coca-cola.md)!`,
-        files: ['coca-cola.md']
-      };
-    }
-
-    // 13. Specific Project: Cupid & Password Manager
-    if (match(/\b(cupid)\b/i)) {
-      return {
-        text: `### CUPID — Interactive Web Application\n\n` +
-              `**CUPID** is a modern frontend web application focused on interactive, responsive user experiences and deployed on Vercel.\n\n` +
-              `- **Repository:** [github.com/orewachetas/CUPID](https://github.com/orewachetas/CUPID)\n\n` +
-              `Learn more in [CUPID](cupid.md)!`,
-        files: ['cupid.md']
-      };
-    }
-
-    if (match(/\b(password manager|passwords|vault|credentials)\b/i)) {
-      return {
-        text: `### Password Manager\n\n` +
-              `A standalone Python security utility exploring cryptographic credential vaults, password hashing, and local encrypted key-value storage.\n\n` +
-              `- **Repository:** [github.com/orewachetas/Password-Manager](https://github.com/orewachetas/Password-Manager)\n\n` +
-              `Learn more in [Password Manager](password-manager.md)!`,
-        files: ['password-manager.md']
-      };
-    }
-
-    // 14. Projects Overview ("What did he build?", "Show his projects", "his work")
-    if (match(/\b(all projects|show (me )?(his|chetas('s)?)? ?projects?|what (projects?|work)|portfolio projects?|creations?|applications?|what (did|has) (he|chetas|you) (build|built|make|made|created?|worked on|done)|what are (his|chetas('s)?) projects?|(his|chetas('s)?) (work|creations?|apps?)|what (did|has) (he|chetas) (do|develop))\b/i) || q === 'all projects') {
-      return {
-        text: `### Featured Technical Projects\n\n` +
-              `Chetas has designed and built software systems spanning AI/ML, assistive accessibility, language internals, and web utilities:\n\n` +
-              `1. **[Tilth — Smart Agriculture Platform](tilth.md):** AI soil analysis, crop recommendation engine, and pathology diagnosis for growers across India.\n` +
-              `2. **[Bridge — Sign to Speech Converter](bridge.md):** Real-time Indian Sign Language recognition into audible speech using Web Speech API (Construct 2.0 Hackathon).\n` +
-              `3. **[PQQ & Tokenizer](pqq.md):** Custom programming language compiler internals, tokenization state machines, and AST parsing in Python.\n` +
-              `4. **[Peroliment — Periodic Table & OpenCV](peroliment.md):** Interactive chemistry visualization powered by computer vision.\n` +
-              `5. **[Coca-Cola — Interactive 3D Web](coca-cola.md):** WebGL spatial brand visualization with scroll choreography.\n` +
-              `6. **[CUPID — Interactive Web App](cupid.md):** High-touch engaging frontend digital experience.\n` +
-              `7. **[Password Manager](password-manager.md):** Python utility exploring cryptographic credential vaults.\n\n` +
-              `Explore the complete catalog in [All Projects](projects.md)!`,
-        files: ['projects.md']
-      };
-    }
-
-    // 15. Inquiries about JavaScript or Three.js
-    if (match(/\b(javascript|three\.js|threejs|js)\b/i)) {
-      return {
-        text: `### Note on Technical Focus\n\n` +
-              `Chetas’s core engineering focus centers on **C++** for algorithms and systems, **Python** for machine learning and language internals, and **HTML5 & CSS3** for clean frontend interfaces.\n\n` +
-              `He prioritizes verified, deeply understood languages and frameworks over claiming broad technologies without extensive production testing. Explore his verified stack in [Toolkit & Skills](toolkit.md)!`,
-        files: ['toolkit.md']
-      };
-    }
-
-    // 16. Specific Skills: C++ ("Does he know C++?")
+    // 10. Specific Skills: C++ ("Does he know C++?")
     if (match(/(?:^|\W)(c\+\+|cpp)(?:$|\W)/i)) {
       return {
         text: `### C++ Development & Systems\n\n` +
@@ -591,7 +601,7 @@
       };
     }
 
-    // 17. Specific Skills: Python ("Does he know Python?")
+    // 11. Specific Skills: Python ("Does he know Python?")
     if (match(/\b(python)\b/i)) {
       return {
         text: `### Python Engineering & AI/ML\n\n` +
@@ -604,7 +614,7 @@
       };
     }
 
-    // 18. Specific Skills: OpenCV & Computer Vision ("Does he know computer vision?")
+    // 12. Specific Skills: OpenCV & Computer Vision ("Does he know computer vision?")
     if (match(/\b(opencv|computer vision|cv|image processing)\b/i)) {
       return {
         text: `### OpenCV & Computer Vision\n\n` +
@@ -616,8 +626,20 @@
       };
     }
 
-    // 19. All Skills / Toolkit / Stack ("What are his skills?", "What does he know?", "What does he code in?")
-    if (match(/\b(toolkit|skills?|tech\s*stack|technologies|tech|languages?|tools?|what (can|does) (he|chetas|you) (know|do|use|code in)|what (are|is) (his|chetas('s)?) (skills?|tech\s*stack|languages?|tools?)|what is (he|chetas) good at|what does (he|chetas) specialize in|what are (his|chetas('s)?) (strengths|capabilities))\b/i) || q === 'toolkit and skills') {
+    // 13. Inquiries about JavaScript or Three.js
+    if (match(/\b(javascript|three\.js|threejs|js)\b/i)) {
+      return {
+        text: `### Note on Technical Focus\n\n` +
+              `Chetas’s core engineering focus centers on **C++** for algorithms and systems, **Python** for machine learning and language internals, and **HTML5 & CSS3** for clean frontend interfaces.\n\n` +
+              `He prioritizes verified, deeply understood languages and frameworks over claiming broad technologies without extensive production testing. Explore his verified stack in [Toolkit & Skills](toolkit.md)!`,
+        files: ['toolkit.md']
+      };
+    }
+
+    // 14. All Skills / Toolkit / Stack ("What are his skills?", "What does he know?", "What does he code in?")
+    if (match(/\b(toolkit|skills?|tech\s*stack|technologies|tech|languages?|tools?|proficien(t|cy))\b/i) ||
+        match(/what.*(can|does).*(he|chetas|you).*(know|do|use|code)/i) ||
+        q === 'toolkit and skills') {
       return {
         text: `# Toolkit & Skills\n\n` +
               `<div class="meta">PROGRAMMING LANGUAGES · WEB TECHNOLOGIES · TOOLS & DOMAINS</div>\n\n` +
@@ -642,8 +664,11 @@
       };
     }
 
-    // 20. Education & College ("Where does he study?", "What college is he in?", "What is his degree?")
-    if (match(/\b(education|college|university|newton|adypu|btech|b\.tech|degree|study|studying|student|school|year|graduation|where does (he|chetas) study|what college (is he in|does he go to)|which college (is he in|does he go to)|what is (his|chetas('s)?) (education|college|degree)|what year is (he|chetas) in|when does (he|chetas) graduate|is (he|chetas) a student)\b/i) || q === 'education') {
+    // 15. Education & College ("Where did he study?", "Where does he study?", "Where did he studied?", "What college is he in?")
+    if (match(/\b(education|academics?|college|university|campus|institution|institute|newton|adypu|btech|b\.tech|degree|studi(ed|es|y|ying)|student|school|graduation|graduat(e|ed|ing)|coursework)\b/i) ||
+        match(/where.*(stud|school|college|university|adypu|newton|graduat|learn|attend)/i) ||
+        match(/(what|which).*(college|university|school|degree|major|branch|year)/i) ||
+        q === 'education') {
       return {
         text: `### Education & Academics\n\n` +
               `- **Degree:** Bachelor of Technology (B.Tech) in Computer Science and Engineering\n` +
@@ -657,8 +682,8 @@
       };
     }
 
-    // 21. Achievements & Hackathons ("What are his achievements?", "Did he do hackathons?")
-    if (match(/\b(achievements?|hackathons?|hacktoberfest|vanguard|vanguards|competitions?|events?|(his|chetas('s)?) achievements?|did (he|chetas) participate in hackathons?|what hackathons did (he|chetas) do)\b/i) || q === 'achievements') {
+    // 16. Achievements & Hackathons ("What are his achievements?", "Did he do hackathons?")
+    if (match(/\b(achievements?|hackathons?|hacktoberfest|vanguard|vanguards|competitions?|events?|awards?|certificates?)\b/i) || q === 'achievements') {
       return {
         text: `### Verified Achievements & Participation\n\n` +
               `1. **Hacktoberfest (October 2026):**\n` +
@@ -673,8 +698,23 @@
       };
     }
 
-    // 22. Contact Details & Socials ("How to contact him?", "What is his email?", "Where is he based?")
-    if (match(/\b(contact|email|phone|reach|talk|call|message|linkedin|github|locat(ion|ed|e)|pune|address|where.*(live|stay|located|from|based)|how (can i|to) (contact|reach|talk to|speak to|message) (him|chetas)|(his|chetas('s)?) (email|phone|number|linkedin|github|contact))\b/i) || q === 'contact chetas') {
+    // 17. Internships, Jobs & Hiring ("Are you open to internships?", "Why should we hire him?", "Can I hire him?")
+    if (match(/\b(hire|hiring|hired|intern|interns|internship|internships|job|jobs|opportunit(y|ies)|recruit(er|ing)?|employ(ment)?|work with|why hire)\b/i) || q === 'why hire chetas') {
+      return {
+        text: `### Internship & Career Aspirations\n\n` +
+              `**Yes!** Chetas is actively seeking early-career **software engineering and AI/ML internship opportunities** where he can contribute to production systems, algorithmic problem solving, and machine learning pipelines.\n\n` +
+              `**Why Chetas is a strong candidate:**\n` +
+              `1. **Rigorous Algorithmic Foundation:** Strong command of data structures, complexity trade-offs, and invariants in **C++**.\n` +
+              `2. **Hands-On AI/ML & Vision:** Practical experience applying **Python** and **OpenCV** to real problems like agricultural disease detection (**Tilth**) and assistive tech (**Bridge**).\n` +
+              `3. **Open-Source Track Record:** 10 verified pull requests with comprehensive mutation tests, reproducible test suites, and clear engineering rationales.\n` +
+              `4. **Fast Learner & Team Player:** Hacktoberfest participant, Construct 2.0 hackathon builder, and NST Vanguards Team Echo strategist.\n\n` +
+              `Feel free to reach out directly via [Contact](contact.md) or download his [Resume](resume.md)!`,
+        files: ['contact.md', 'resume.md']
+      };
+    }
+
+    // 18. Contact Details & Socials ("How to contact him?", "What is his email?", "Where is he based?")
+    if (match(/\b(contact|email|phone|reach|talk|call|message|linkedin|github|locat(ion|ed|e)|pune|address|where.*(live|stay|located|from|based))\b/i) || q === 'contact chetas') {
       return {
         text: `### Contact Chetas Patel\n\n` +
               `Chetas is always open to discussing software projects, AI/ML opportunities, or internships:\n\n` +
@@ -688,21 +728,21 @@
       };
     }
 
-    // 23. Fallback: Semantic Search Across Workspace Files (with pronoun support)
+    // 19. Clean Semantic Search Fallback across Workspace Files
     const semanticMatch = semanticSearchFiles(rawQ, files);
     if (semanticMatch) {
       return semanticMatch;
     }
 
-    // 24. Final Contextual Overview Fallback
+    // 20. Final Contextual Overview Fallback
     return {
       text: `I'm Chetas Patel's portfolio assistant. Here are quick ways to explore his work:\n\n` +
-            `- **[Contributions](contributions.md):** 10 verified pull requests with mutation tests and rationales.\n` +
-            `- **[Featured Projects](projects.md):** [Tilth](tilth.md) (AgriTech), [Bridge](bridge.md) (Sign-to-Speech), and [PQQ](pqq.md) (Tokenizer).\n` +
+            `- **[Top Projects](projects.md):** [Tilth](tilth.md) (Smart Agri), [Bridge](bridge.md) (Sign-to-Speech), and [PQQ](pqq.md) (Tokenizer).\n` +
+            `- **[Contributions](contributions.md):** 10 verified pull requests with mutation tests and rationales on \`algo\`.\n` +
             `- **[Toolkit & Skills](toolkit.md):** C++, Python, HTML5, CSS3, Git, and OpenCV.\n` +
             `- **[Education](education.md) & [Achievements](achievements.md):** First-year B.Tech CSE (AI & ML) at Newton School of Technology.\n` +
             `- **[Resume](resume.md):** Download his verified PDF resume.\n\n` +
-            `Try asking me something specific like *"Who is he?"*, *"What projects did he build?"*, *"Where does he study?"*, or *"Why should we hire him?"*!`,
+            `Try asking me something specific like *"What is Chetas's best project?"*, *"Where did he study?"*, or *"Why should we hire him?"*!`,
       files: ['README.md']
     };
   }
