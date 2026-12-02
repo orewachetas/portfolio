@@ -25,7 +25,7 @@ First-year Computer Science and Engineering undergraduate student specializing i
 - [Tilth — Smart Agriculture Platform](tilth.md) — Soil analytics, crop recommendation engine, and pathology advisory.
 - [Bridge — Sign Language to Speech](bridge.md) — Assistive communication tool converting sign language gestures to speech via Web Speech API.
 - [PQQ & Tokenizer](pqq.md) — Custom programming language compiler internals, tokenization state machines, and AST parsing.
-- [Peroliment — Periodic Table & OpenCV](peroliment.md) — Interactive chemistry visualization powered by computer vision concepts.
+- [Peroliment — Interactive Periodic Table](peroliment.md) — Interactive chemistry visualization and element property explorer.
 - [Coca-Cola — Interactive 3D Web](coca-cola.md) — WebGL spatial brand visualization with scroll-synchronized choreographies.
 - [CUPID — Interactive Web App](cupid.md) — High-touch frontend application focused on engaging digital experiences.
 - [Password Manager](password-manager.md) — Software utility exploring cryptographic credential storage.`,
@@ -55,7 +55,7 @@ I am a first-year Computer Science and Engineering undergraduate student special
 
 ## Core Technical Focus
 
-- **Artificial Intelligence & Machine Learning:** Neural network architectures, computer vision with OpenCV, pattern recognition, and predictive data modeling.
+- **Artificial Intelligence & Machine Learning:** Neural network architectures, pattern recognition, and predictive data modeling.
 - **Algorithms & Systems in C++:** Memory-conscious data structures, algorithmic complexity optimization, mutation testing harnesses, and contract assertions.
 - **Language Internals & Interpreters:** Tokenization state machines, lexical grammar analysis, abstract syntax trees, and language runtime evaluation.
 - **Open-Source Collaboration:** Writing disciplined Git commits, structuring peer code reviews, and contributing verified bug fixes and feature enhancements.
@@ -214,11 +214,11 @@ Exploratory custom programming language and lexical tokenizer dissecting compile
 - GitHub repository: [github.com/orewachetas/Tokenizer](https://github.com/orewachetas/Tokenizer)
 - Domain: Language Development · Lexing & Parsing · Python
 
-## 4. Peroliment — Interactive Periodic Table with OpenCV
-Interactive chemistry education web application combining element data cards with computer vision marker detection experiments using OpenCV.
+## 4. Peroliment — Interactive Periodic Table
+Interactive chemistry education web application combining element data cards, category filtering, and interactive exploration.
 - Deep dive: [Peroliment overview](peroliment.md)
 - Live app: [peroliment.vercel.app](https://peroliment.vercel.app)
-- Domain: Computer Vision · OpenCV · HTML5/CSS3
+- Domain: Interactive Education · HTML5/CSS3 · Python
 
 ## 5. Coca-Cola — Interactive 3D Web Experience
 Spatial promotional web project built with WebGL, featuring customized 3D models, smooth camera scroll-driven choreographies, and 60 FPS performance optimizations.
@@ -253,15 +253,14 @@ Tilth provides an accessible web platform offering image-based soil scanning con
 ## System Architecture & Methodology
 
 1. **Input & Ingestion:** Ingests soil or leaf images alongside regional crop parameters.
-2. **Feature Extraction:** Preprocesses image data to extract color distribution, texture descriptors, and visual lesion patterns using OpenCV.
+2. **Feature Extraction:** Preprocesses image data to extract color distribution, texture descriptors, and visual lesion patterns.
 3. **Recommendation Engine:** Matches soil characteristics against regional crop cultivation databases and Indian seasonal lifecycles.
 4. **Advisory Output:** Generates actionable treatment guidelines, sowing schedules, and fertilizer advisories.
 
 ## Technologies Used
 
 - **HTML5 & CSS3:** Semantic markup and responsive mobile layouts.
-- **Python:** Computer vision and machine learning model exploration.
-- **OpenCV:** Image filtering, edge detection, and visual pathology analysis.
+- **Python:** Machine learning exploration and dataset analysis.
 - **Vercel:** Continuous automated cloud deployment.
 
 ## Individual Contribution & Role
@@ -274,7 +273,7 @@ Tilth provides an accessible web platform offering image-based soil scanning con
 - **Live Application:** [tilthsoil.vercel.app](https://tilthsoil.vercel.app)
 - **GitHub Repository:** [github.com/orewachetas/tilth-](https://github.com/orewachetas/tilth-)
 
-<div class="callout">AgriTech · Crop Lifecycle Planning · Soil Analytics · OpenCV · Vercel</div>`,
+<div class="callout">AgriTech · Crop Lifecycle Planning · Soil Analytics · Python · Vercel</div>`,
 
     'bridge.md': `# Bridge — Sign Language to Speech Converter
 
@@ -356,27 +355,26 @@ PQQ is an exploratory custom programming language and lexical tokenizer built to
 
 <div class="callout">Language Internals · Tokenizer · AST Parsing · Python · Vercel</div>`,
 
-    'peroliment.md': `# Peroliment — Periodic Table & OpenCV
+    'peroliment.md': `# Peroliment — Interactive Periodic Table
 
-<div class="meta">COMPUTER VISION · OPENCV · INTERACTIVE EDUCATION</div>
+<div class="meta">INTERACTIVE EDUCATION · CHEMISTRY VISUALIZATION · WEB DEVELOPMENT</div>
 
-A personal development project fusing chemistry visualization with Computer Vision exploration using OpenCV.
+A personal development project exploring interactive chemistry visualization and chemical element property exploration.
 
 ## Overview
 
-Peroliment reimagines the traditional Mendeleev periodic table as an interactive software experience. It bridges visual data presentation with computer vision experiments using **OpenCV**.
+Peroliment reimagines the traditional Mendeleev periodic table as an interactive software experience with detailed element property cards and fast filtering.
 
 ## Engineering Highlights
 
 - **Interactive Element Database:** Detailed thermodynamic, orbital, and atomic property cards for chemical elements.
-- **OpenCV Integration:** Explored image-processing algorithms to recognize element markers and visual card overlays.
+- **Visual Categorization:** Color-coded periodic groups with interactive element state exploration.
 - **Fluid Interface:** Responsive grid arrangement with instant search, category filtering, and smooth transitions.
 
 ## Technologies Used
 
 - **HTML5 & CSS3:** Responsive periodic table grid and element cards.
-- **OpenCV:** Computer vision image processing and marker recognition.
-- **Python:** Image processing experiment scripts.
+- **Python:** Data formatting and element dataset scripting.
 - **Vercel:** Live application hosting.
 
 ## Links
@@ -384,7 +382,7 @@ Peroliment reimagines the traditional Mendeleev periodic table as an interactive
 - **Live Application:** [peroliment.vercel.app](https://peroliment.vercel.app)
 - **GitHub Repository:** [github.com/orewachetas/Peroliment](https://github.com/orewachetas/Peroliment)
 
-<div class="callout">OpenCV · Python · Computer Vision · HTML5/CSS3 · Vercel</div>`,
+<div class="callout">Periodic Table · Chemistry · HTML5/CSS3 · Python · Vercel</div>`,
 
     'coca-cola.md': `# Coca-Cola — Interactive 3D Web Experience
 
@@ -475,7 +473,7 @@ With hundreds of online accounts, users frequently reuse weak passwords or store
 
 ### Key Focus Areas
 - **Data Structures & Algorithms:** Algorithmic problem-solving, complexity analysis, and object-oriented programming in C++.
-- **Applied Artificial Intelligence:** Statistical modeling, machine learning fundamentals, and computer vision with Python and OpenCV.
+- **Applied Artificial Intelligence:** Statistical modeling, machine learning fundamentals, and applied Python workflows.
 - **Full-Stack Development:** Modern web architectures, responsive interface design with HTML5 and CSS3, and deployment on Vercel.
 - **Mathematics for Machine Learning:** Linear algebra, probability, calculus, and discrete mathematics.
 
@@ -487,7 +485,7 @@ Newton School of Technology emphasizes learning by building: shipping functional
 <div class="meta">PROGRAMMING LANGUAGES · WEB TECHNOLOGIES · TOOLS & DOMAINS</div>
 
 ## Programming Languages
-- **Python:** Applied in machine learning experimentation, computer vision algorithms with OpenCV, and custom language tokenizer parsing logic.
+- **Python:** Applied in machine learning experimentation, algorithmic verification harnesses, and custom language tokenizer parsing logic.
 - **C++:** Data structures, algorithms, memory-conscious development, mutation testing harnesses, and contract boundary assertions.
 
 ## Frontend Development
@@ -495,7 +493,6 @@ Newton School of Technology emphasizes learning by building: shipping functional
 - **CSS3:** Responsive layout systems (CSS Grid & Flexbox), custom properties, and zero-dependency dark themes.
 
 ## Libraries, Tools & Platforms
-- **OpenCV:** Real-time computer vision, image processing, edge detection, and visual feature extraction.
 - **Git & GitHub:** Version control, collaborative workflows, PR reviews, and open-source contributions.
 - **VS Code:** Primary development environment, compilation diagnostics, and virtual environment debugging.
 - **Vercel:** Cloud deployment, serverless hosting, and preview environments.
@@ -573,14 +570,14 @@ I am always excited to connect, collaborate on AI/ML or software development pro
     { key: 'tilth.md', aliases: ['tilth', 'agriculture', 'farming', 'crops', 'soil', 'farmer'], keywords: ['disease detection', 'smart agriculture', 'cultivation'] },
     { key: 'bridge.md', aliases: ['bridge', 'sign language', 'speech', 'deaf', 'accessibility', 'sign to speech'], keywords: ['gesture', 'converter', 'assistive'] },
     { key: 'pqq.md', aliases: ['pqq', 'tokenizer', 'compiler', 'lexer', 'parser', 'language', 'ast'], keywords: ['syntax', 'tokens', 'abstract syntax tree'] },
-    { key: 'peroliment.md', aliases: ['peroliment', 'periodic table', 'opencv', 'elements', 'chemistry'], keywords: ['periodic', 'table', 'computer vision'] },
+    { key: 'peroliment.md', aliases: ['peroliment', 'periodic table', 'elements', 'chemistry'], keywords: ['periodic', 'table', 'chemistry'] },
     { key: 'coca-cola.md', aliases: ['coca cola', 'cocacola', 'coca-cola', 'webgl', '3d', 'can'], keywords: ['webgl', '3d web', 'animation'] },
     { key: 'cupid.md', aliases: ['cupid', 'cupid app', 'ui project'], keywords: ['frontend', 'interactive web', 'vercel'] },
     { key: 'password-manager.md', aliases: ['password manager', 'passwords', 'security', 'credentials'], keywords: ['credential vault', 'encryption', 'auth'] },
     { key: 'projects.md', aliases: ['projects', 'all projects', 'work', 'creations', 'apps', 'github repos'], keywords: ['portfolio', 'built', 'show projects'] },
     { key: 'about.md', aliases: ['about', 'who is chetas', 'background', 'bio', 'focus'], keywords: ['curious', 'learning by doing', 'aiml'] },
     { key: 'education.md', aliases: ['education', 'college', 'university', 'newton school', 'adypu', 'btech', 'degree'], keywords: ['pune', 'academics', 'first year'] },
-    { key: 'toolkit.md', aliases: ['skills', 'toolkit', 'tech stack', 'languages', 'technologies', 'tools', 'c++', 'python'], keywords: ['html', 'css', 'git', 'opencv', 'github', 'vs code'] },
+    { key: 'toolkit.md', aliases: ['skills', 'toolkit', 'tech stack', 'languages', 'technologies', 'tools', 'c++', 'python'], keywords: ['html', 'css', 'git', 'github', 'vs code'] },
     { key: 'achievements.md', aliases: ['achievements', 'hackathons', 'hacktoberfest', 'construct', 'vanguards'], keywords: ['certificate', 'awards', 'participation'] },
     { key: 'resume.md', aliases: ['resume', 'cv', 'curriculum vitae', 'download resume', 'pdf'], keywords: ['resume pdf', 'experience summary'] },
     { key: 'contact.md', aliases: ['contact', 'email', 'phone', 'reach', 'talk', 'linkedin', 'github'], keywords: ['chetaspatel2008@gmail.com', 'hire', 'get in touch'] },

@@ -284,7 +284,7 @@
       return {
         text: `### About Chetas Patel\n\n` +
               `**Chetas Patel** is a first-year Computer Science and Engineering undergraduate student specializing in **Artificial Intelligence and Machine Learning** at **Newton School of Technology** (Ajeenkya DY Patil University, Pune).\n\n` +
-              `- **Core Technical Focus:** Algorithmic problem solving in C++, machine learning workflows and computer vision with Python and OpenCV, and compiler/tokenizer internals.\n` +
+              `- **Core Technical Focus:** Algorithmic problem solving in C++, machine learning workflows with Python, and compiler/tokenizer internals.\n` +
               `- **Engineering Mindset:** He believes in learning by building practical products rather than passive theory, enforcing disciplined invariant-based testing, and active open-source collaboration.\n` +
               `- **Featured Work:** Co-developed **Tilth** (Smart Agriculture), **Bridge** (Sign-to-Speech Converter), and **PQQ** (Language Tokenizer).\n\n` +
               `Read his complete story and engineering principles in [About Me](about.md)!`,
@@ -309,7 +309,7 @@
               `- **Problem Statement:** Smallholder farmers often lack affordable, accessible tools to assess soil quality and identify crop diseases before yields are lost.\n` +
               `- **Solution:** Soil image scanning, soil texture and nutrient quality analysis, localized crop recommendation algorithms, and plant pathology detection.\n` +
               `- **Chetas's Contribution:** Originated in **NST Vanguards** where Chetas served as **Strategist & Researcher** in **Team Echo**. He conducted comprehensive research on Indian agricultural datasets, evaluated computer vision disease-classification models, and structured educational cultivation tutorials.\n` +
-              `- **Tech Stack:** Python, OpenCV, HTML5, CSS3, Vercel.\n` +
+              `- **Tech Stack:** Python, HTML5, CSS3, Vercel.\n` +
               `- **Live Link:** [tilthsoil.vercel.app](https://tilthsoil.vercel.app)\n` +
               `- **Repository:** [github.com/orewachetas/tilth-](https://github.com/orewachetas/tilth-)\n\n` +
               `Read the full architecture breakdown in [Tilth](tilth.md)!`,
@@ -348,10 +348,10 @@
 
     if (match(/\b(peroliment|periodic table|chemistry|elements)\b/i)) {
       return {
-        text: `### Peroliment — Periodic Table & OpenCV\n\n` +
-              `**Peroliment** is an educational STEM application bridging chemistry and computer vision:\n\n` +
-              `- **Objective:** Interactive exploration of chemical elements and properties using real-time computer vision detection with OpenCV.\n` +
-              `- **Tech Stack:** Python, OpenCV, Computer Vision, HTML/CSS.\n` +
+        text: `### Peroliment — Interactive Periodic Table\n\n` +
+              `**Peroliment** is an educational STEM web application for interactive chemistry exploration:\n\n` +
+              `- **Objective:** Interactive exploration of chemical elements, thermodynamic data, and atomic properties.\n` +
+              `- **Tech Stack:** HTML5, CSS3, Python, Vercel.\n` +
               `- **Repository:** [github.com/orewachetas/peroliment](https://github.com/orewachetas/peroliment)\n\n` +
               `View details in [Peroliment](peroliment.md)!`,
         files: ['peroliment.md']
@@ -423,7 +423,7 @@
               `1. **[Tilth — Smart Agriculture Platform](tilth.md):** AI soil analysis, crop recommendation engine, and pathology diagnosis for growers across India.\n` +
               `2. **[Bridge — Sign to Speech Converter](bridge.md):** Real-time Indian Sign Language recognition into audible speech using Web Speech API (Construct 2.0 Hackathon).\n` +
               `3. **[PQQ & Tokenizer](pqq.md):** Custom programming language compiler internals, tokenization state machines, and AST parsing in Python.\n` +
-              `4. **[Peroliment — Periodic Table & OpenCV](peroliment.md):** Interactive chemistry visualization powered by computer vision.\n` +
+              `4. **[Peroliment — Interactive Periodic Table](peroliment.md):** Interactive chemistry visualization and element explorer.\n` +
               `5. **[Coca-Cola — Interactive 3D Web](coca-cola.md):** WebGL spatial brand visualization with scroll choreography.\n` +
               `6. **[CUPID — Interactive Web App](cupid.md):** High-touch engaging frontend digital experience.\n` +
               `7. **[Password Manager](password-manager.md):** Python utility exploring cryptographic credential vaults.\n\n` +
@@ -605,8 +605,8 @@
     if (match(/\b(python)\b/i)) {
       return {
         text: `### Python Engineering & AI/ML\n\n` +
-              `Chetas leverages **Python** for machine learning, computer vision, and systems scripting:\n\n` +
-              `- **AI & Computer Vision:** Model experimentation, dataset evaluation, and OpenCV image processing in **Tilth** and **Peroliment**.\n` +
+              `Chetas leverages **Python** for machine learning, systems scripting, and language tooling:\n\n` +
+              `- **AI & Dataset Exploration:** Model experimentation and agricultural dataset evaluation in **Tilth**.\n` +
               `- **Language Development:** Wrote the tokenizer and AST parser for the **PQQ** language project from scratch.\n` +
               `- **Automation:** Built automated verification harnesses for mathematical algorithms (e.g. Task #41 Modular Exponentiation).\n\n` +
               `Explore his Python work in [Tilth](tilth.md), [PQQ](pqq.md), and [Toolkit](toolkit.md)!`,
@@ -614,20 +614,8 @@
       };
     }
 
-    // 12. Specific Skills: OpenCV & Computer Vision ("Does he know computer vision?")
-    if (match(/\b(opencv|computer vision|cv|image processing)\b/i)) {
-      return {
-        text: `### OpenCV & Computer Vision\n\n` +
-              `Chetas applies **OpenCV** for real-time visual feature detection, image filtering, and pattern analysis:\n\n` +
-              `- **Tilth:** Analyzed agricultural image datasets for soil texture assessment and leaf disease recognition.\n` +
-              `- **Peroliment:** Computer vision tracking for interactive chemistry learning.\n\n` +
-              `Read more in [Toolkit](toolkit.md) and [Tilth](tilth.md)!`,
-        files: ['toolkit.md', 'tilth.md']
-      };
-    }
-
-    // 13. Inquiries about JavaScript or Three.js
-    if (match(/\b(javascript|three\.js|threejs|js)\b/i)) {
+    // 12. Inquiries about JavaScript, Three.js, or OpenCV
+    if (match(/\b(javascript|three\.js|threejs|js|opencv)\b/i)) {
       return {
         text: `### Note on Technical Focus\n\n` +
               `Chetas’s core engineering focus centers on **C++** for algorithms and systems, **Python** for machine learning and language internals, and **HTML5 & CSS3** for clean frontend interfaces.\n\n` +
@@ -644,13 +632,12 @@
         text: `# Toolkit & Skills\n\n` +
               `<div class="meta">PROGRAMMING LANGUAGES · WEB TECHNOLOGIES · TOOLS & DOMAINS</div>\n\n` +
               `## Programming Languages\n` +
-              `- **Python:** Applied in machine learning experimentation, computer vision algorithms with OpenCV, and custom language tokenizer parsing logic.\n` +
+              `- **Python:** Applied in machine learning experimentation, algorithmic verification harnesses, and custom language tokenizer parsing logic.\n` +
               `- **C++:** Data structures, algorithms, memory-conscious development, mutation testing harnesses, and contract boundary assertions.\n\n` +
               `## Frontend Development\n` +
               `- **HTML5:** Semantic markup, accessible component structures, and modal dialogs.\n` +
               `- **CSS3:** Responsive layout systems (CSS Grid & Flexbox), custom properties, and zero-dependency dark themes.\n\n` +
               `## Libraries, Tools & Platforms\n` +
-              `- **OpenCV:** Real-time computer vision, image processing, edge detection, and visual feature extraction.\n` +
               `- **Git & GitHub:** Version control, collaborative workflows, PR reviews, and open-source contributions.\n` +
               `- **VS Code:** Primary development environment, compilation diagnostics, and virtual environment debugging.\n` +
               `- **Vercel:** Cloud deployment, serverless hosting, and preview environments.\n\n` +
@@ -705,7 +692,7 @@
               `**Yes!** Chetas is actively seeking early-career **software engineering and AI/ML internship opportunities** where he can contribute to production systems, algorithmic problem solving, and machine learning pipelines.\n\n` +
               `**Why Chetas is a strong candidate:**\n` +
               `1. **Rigorous Algorithmic Foundation:** Strong command of data structures, complexity trade-offs, and invariants in **C++**.\n` +
-              `2. **Hands-On AI/ML & Vision:** Practical experience applying **Python** and **OpenCV** to real problems like agricultural disease detection (**Tilth**) and assistive tech (**Bridge**).\n` +
+              `2. **Hands-On AI/ML & Problem Solving:** Practical experience applying **Python** and AI research to real problems like agricultural planning (**Tilth**) and assistive tech (**Bridge**).\n` +
               `3. **Open-Source Track Record:** 10 verified pull requests with comprehensive mutation tests, reproducible test suites, and clear engineering rationales.\n` +
               `4. **Fast Learner & Team Player:** Hacktoberfest participant, Construct 2.0 hackathon builder, and NST Vanguards Team Echo strategist.\n\n` +
               `Feel free to reach out directly via [Contact](contact.md) or download his [Resume](resume.md)!`,
@@ -739,7 +726,7 @@
       text: `I'm Chetas Patel's portfolio assistant. Here are quick ways to explore his work:\n\n` +
             `- **[Top Projects](projects.md):** [Tilth](tilth.md) (Smart Agri), [Bridge](bridge.md) (Sign-to-Speech), and [PQQ](pqq.md) (Tokenizer).\n` +
             `- **[Contributions](contributions.md):** 10 verified pull requests with mutation tests and rationales on \`algo\`.\n` +
-            `- **[Toolkit & Skills](toolkit.md):** C++, Python, HTML5, CSS3, Git, and OpenCV.\n` +
+            `- **[Toolkit & Skills](toolkit.md):** C++, Python, HTML5, CSS3, Git & GitHub.\n` +
             `- **[Education](education.md) & [Achievements](achievements.md):** First-year B.Tech CSE (AI & ML) at Newton School of Technology.\n` +
             `- **[Resume](resume.md):** Download his verified PDF resume.\n\n` +
             `Try asking me something specific like *"What is Chetas's best project?"*, *"Where did he study?"*, or *"Why should we hire him?"*!`,

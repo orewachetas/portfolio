@@ -9,7 +9,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 3447 >>
+<< /Length 3411 >>
 stream
 BT /F2 18 Tf 45 752 Td (CHETAS PATEL) Tj ET
 BT /F1 11 Tf 45 729 Td (Computer Science & Engineering Student | Aspiring Software Developer) Tj ET
@@ -27,8 +27,8 @@ BT /F1 9 Tf 45 550 Td (B.Tech - Computer Science and Engineering \(AI & ML\) | F
 BT /F2 12 Tf 45 524 Td (TECHNICAL SKILLS) Tj ET
 BT /F1 10 Tf 45 507 Td (Programming Languages: C++, Python) Tj ET
 BT /F1 10 Tf 45 492 Td (Web Technologies: HTML5, CSS3, Responsive UI Design) Tj ET
-BT /F1 10 Tf 45 477 Td (Tools & Platforms: Git, GitHub, VS Code, OpenCV, Vercel) Tj ET
-BT /F1 10 Tf 45 462 Td (Core Interests: Software Development, Artificial Intelligence, Machine Learning, Computer Vision) Tj ET
+BT /F1 10 Tf 45 477 Td (Tools & Platforms: Git, GitHub, VS Code, Vercel) Tj ET
+BT /F1 10 Tf 45 462 Td (Core Interests: Software Development, Artificial Intelligence, Machine Learning) Tj ET
 BT /F2 12 Tf 45 435 Td (PROJECTS) Tj ET
 BT /F2 10 Tf 45 418 Td (1. Tilth - Smart Agriculture Platform) Tj ET
 BT /F1 9 Tf 45 403 Td (   - Contributed to an accessible crop cultivation and agriculture knowledge platform.) Tj ET
@@ -37,8 +37,8 @@ BT /F1 9 Tf 45 375 Td (   - Planned architecture for automated soil health asses
 BT /F2 10 Tf 45 361 Td (2. Bridge - Sign Language to Speech Converter \(Live: bridge-eosin-eta.vercel.app\)) Tj ET
 BT /F1 9 Tf 45 346 Td (   - Assistive solution bridging communication gaps between sign language users and others.) Tj ET
 BT /F1 9 Tf 45 332 Td (   - Captures sign language gestures and converts them into audible speech.) Tj ET
-BT /F2 10 Tf 45 318 Td (3. Peroliment - Interactive Periodic Table with OpenCV \(Live: peroliment.vercel.app\)) Tj ET
-BT /F1 9 Tf 45 303 Td (   - Chemistry education web project combining periodic table visualization with OpenCV.) Tj ET
+BT /F2 10 Tf 45 318 Td (3. Peroliment - Interactive Periodic Table \(Live: peroliment.vercel.app\)) Tj ET
+BT /F1 9 Tf 45 303 Td (   - Chemistry education web project featuring interactive periodic table visualization.) Tj ET
 BT /F2 10 Tf 45 289 Td (4. Coca-Cola - Interactive 3D Website) Tj ET
 BT /F1 9 Tf 45 274 Td (   - Immersive 3D web experience built with WebGL, animations and scroll interactions.) Tj ET
 BT /F2 10 Tf 45 260 Td (5. CUPID - Interactive Web App \(Live: cupid-app.vercel.app\)) Tj ET
@@ -62,10 +62,10 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000251 00000 n 
-0000003750 00000 n 
-0000003820 00000 n 
+0000003713 00000 n 
+0000003783 00000 n 
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-3895
+3858
 %%EOF
